@@ -119,7 +119,7 @@
             <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($related as $item)
                     <a href="{{ route('gallery.show', $item) }}" class="koval-sheet group block overflow-hidden">
-                        <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy" class="aspect-[4/3] w-full border-b border-[var(--hairline)] object-cover grayscale">
+                        <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy" class="aspect-[4/3] w-full border-b border-[var(--hairline)] object-cover">
                         <div class="flex items-start justify-between gap-2 p-3.5">
                             <div class="min-w-0">
                                 <h3 class="truncate text-sm font-semibold text-[var(--ink)]"><span class="koval-link">{{ $item->title }}</span></h3>

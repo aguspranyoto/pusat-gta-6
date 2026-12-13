@@ -64,7 +64,7 @@
                         x-show="userOpen"
                         x-cloak
                         @click.outside="userOpen = false"
-                        class="koval-sheet absolute right-0 mt-2 w-64 p-3 shadow-[4px_4px_0_#111110]"
+                        class="koval-sheet absolute! right-0 top-full z-50 mt-2 w-64 p-3 shadow-[4px_4px_0_#111110]"
                     >
                         <div class="border-b border-[var(--hairline)] pb-3">
                             <p class="truncate text-sm font-semibold text-[var(--ink)]">{{ auth()->user()->name }}</p>

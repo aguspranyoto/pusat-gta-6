@@ -61,7 +61,7 @@
                                 loading="lazy"
                                 width="640"
                                 height="480"
-                                class="h-full w-full object-cover grayscale transition duration-300 group-hover:scale-[1.03]"
+                                class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                             >
                             <span class="koval-tag absolute left-3 top-3">
                                 {{ $art->style_category->label() }}
