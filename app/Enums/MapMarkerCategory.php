@@ -50,4 +50,41 @@ enum MapMarkerCategory: string
             self::LokasiPenting => 'LP',
         };
     }
+
+    public function group(): string
+    {
+        return match ($this) {
+            self::LokasiPenting, self::Toko => 'wilayah',
+            self::MisiRahasia, self::Senjata, self::KendaraanLangka => 'eksplorasi',
+            self::Collectible, self::EasterEgg => 'rahasia',
+        };
+    }
+
+    public function groupLabel(): string
+    {
+        return match ($this->group()) {
+            'wilayah' => 'Wilayah & Fasilitas',
+            'eksplorasi' => 'Misi & Perlengkapan',
+            default => 'Collectibles & Rahasia',
+        };
+    }
+
+    public function priority(): int
+    {
+        return match ($this) {
+            self::LokasiPenting, self::MisiRahasia => 2,
+            self::Senjata, self::KendaraanLangka, self::EasterEgg => 1,
+            self::Toko, self::Collectible => 0,
+        };
+    }
+
+    public function completionVerb(): string
+    {
+        return match ($this) {
+            self::MisiRahasia => 'diselesaikan',
+            self::LokasiPenting, self::Toko => 'dikunjungi',
+            self::Collectible, self::Senjata => 'diambil',
+            self::KendaraanLangka, self::EasterEgg => 'ditemukan',
+        };
+    }
 }

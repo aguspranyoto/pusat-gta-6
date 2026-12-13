@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\FanArt;
 use App\Models\ForumCategory;
+use App\Models\MapMarker;
 use App\Models\Mod;
 use App\Models\SponsoredSlot;
 use App\Models\Thread;
@@ -65,6 +66,7 @@ class HomeController extends Controller
                 'mods' => Mod::query()->approved()->count(),
                 'members' => User::query()->where('is_banned', false)->count(),
                 'categories' => ForumCategory::query()->count(),
+                'map_markers' => MapMarker::query()->active()->count(),
             ];
         });
 

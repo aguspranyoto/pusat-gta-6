@@ -457,10 +457,52 @@
     height: auto;
 }
 
-/* Monochrome Leaflet overrides */
+/* Monochrome Leaflet overrides & Leonida Interactive Map layers */
 .leaflet-container {
     background: #f4f4f2 !important;
     font-family: var(--sans) !important;
+}
+
+.leonida-layer--clean .leaflet-tile-pane,
+.leonida-layer--clean .leaflet-image-layer {
+    filter: none;
+}
+
+.leonida-layer--contrast .leaflet-tile-pane,
+.leonida-layer--contrast .leaflet-image-layer {
+    filter: contrast(1.45) brightness(1.03);
+}
+
+.leonida-layer--tactical .leaflet-container {
+    background: #111110 !important;
+}
+
+.leonida-layer--tactical .leaflet-tile-pane,
+.leonida-layer--tactical .leaflet-image-layer {
+    filter: invert(0.92) contrast(1.22);
+}
+
+.leonida-shadow {
+    box-shadow: 3px 3px 0 #111110;
+}
+
+.leonida-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.leonida-no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.leonida-region-label {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.leonida-pin-wrapper {
+    background: transparent !important;
+    border: 0 !important;
 }
 
 .leaflet-popup-content-wrapper,

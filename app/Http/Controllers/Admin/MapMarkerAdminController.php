@@ -59,8 +59,8 @@ class MapMarkerAdminController extends Controller
             'is_active' => (bool) ($validated['is_active'] ?? true),
         ]);
 
-        $purge->forgetAppCaches('map.active_markers_json');
-        $purge->purgeTags(['module_map']);
+        $purge->forgetAppCaches('map.active_markers_json', 'home.stats');
+        $purge->purgeTags(['module_map', 'home']);
 
         return redirect()->route('admin.map-markers.index')->with('success', 'Pin lokasi Leonida berhasil ditambahkan.');
     }
@@ -100,8 +100,8 @@ class MapMarkerAdminController extends Controller
             'is_active' => (bool) ($validated['is_active'] ?? false),
         ]);
 
-        $purge->forgetAppCaches('map.active_markers_json');
-        $purge->purgeTags(['module_map']);
+        $purge->forgetAppCaches('map.active_markers_json', 'home.stats');
+        $purge->purgeTags(['module_map', 'home']);
 
         return redirect()->route('admin.map-markers.index')->with('success', 'Pin lokasi berhasil diperbarui.');
     }
@@ -114,8 +114,8 @@ class MapMarkerAdminController extends Controller
         $images->deleteIfExists($mapMarker->image_path);
         $mapMarker->delete();
 
-        $purge->forgetAppCaches('map.active_markers_json');
-        $purge->purgeTags(['module_map']);
+        $purge->forgetAppCaches('map.active_markers_json', 'home.stats');
+        $purge->purgeTags(['module_map', 'home']);
 
         return redirect()->route('admin.map-markers.index')->with('success', 'Pin lokasi dihapus.');
     }

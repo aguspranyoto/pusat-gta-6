@@ -226,24 +226,51 @@
                 <div>
                     <div class="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
                         <span class="koval-label">Peta Interaktif</span>
-                        <span class="font-mono text-[11px] text-[var(--quiet)]">LEAFLET / 01</span>
+                        <span class="font-mono text-[11px] text-[var(--ink)] tabular-nums">
+                            {{ number_format($stats['map_markers'] ?? 0) }} PIN &bull; 7 WILAYAH
+                        </span>
                     </div>
-                    <a href="{{ route('map.index') }}" class="mt-4 block aspect-[4/3] overflow-hidden border border-[var(--border)] bg-[var(--light)]">
+
+                    <a href="{{ route('map.index') }}" class="group relative mt-4 block aspect-[4/3] overflow-hidden border border-[var(--ink)] bg-[var(--light)]">
                         <img
                             src="{{ asset('images/leonida-map.webp') }}"
-                            alt="Pratinjau Peta Interaktif Negara Bagian Leonida"
+                            alt="Pratinjau Peta Interaktif Negara Bagian Leonida dengan pin lokasi dan batas wilayah"
                             loading="lazy"
                             width="800"
                             height="600"
-                            class="h-full w-full object-cover"
+                            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         >
+                        <span class="koval-tag koval-tag--solid absolute left-2.5 top-2.5">
+                            LEONIDA // X:2000 Y:1400
+                        </span>
+                        <div class="absolute inset-x-2.5 bottom-2.5 flex flex-wrap gap-1 font-mono text-[10px]">
+                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">LP Vice City</span>
+                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">EE Grassrivers</span>
+                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">CL Keys</span>
+                        </div>
                     </a>
+
                     <h2 class="mt-4 text-xl font-bold text-[var(--ink)]">
                         <a href="{{ route('map.index') }}" class="koval-link">Peta Interaktif Negara Bagian Leonida</a>
                     </h2>
                     <p class="mt-2 text-sm leading-relaxed text-[var(--body)]">
-                        Lacak lokasi misi rahasia, senjata langka, kendaraan unik, easter egg Grassrivers, hingga collectibles Leonida Keys. Progres checklist tersimpan otomatis di perangkat Anda.
+                        Jelajahi 7 kawasan Leonida dengan <strong>pencarian instan</strong>, <strong>filter multi-kategori</strong>, <strong>layer peta &amp; batas wilayah</strong>, <strong>tautan deep-link koordinat</strong>, serta <strong>checklist progres lokal</strong> langsung di browser.
                     </p>
+
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <a href="{{ route('map.index', ['categories' => 'misi_rahasia']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Misi Rahasia &#8599;
+                        </a>
+                        <a href="{{ route('map.index', ['categories' => 'senjata,kendaraan_langka']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Senjata &amp; Kendaraan &#8599;
+                        </a>
+                        <a href="{{ route('map.index', ['categories' => 'collectible,easter_egg']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Collectible &#8599;
+                        </a>
+                        <a href="{{ route('map.index', ['region' => 'vice-city']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Vice City &#8599;
+                        </a>
+                    </div>
                 </div>
 
                 <a href="{{ route('map.index') }}" class="cut-button mt-6 w-full">
