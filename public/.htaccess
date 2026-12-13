@@ -5,6 +5,21 @@
 
     RewriteEngine On
 
+    # Paksa HTTPS & non-www canonical (pusatgta6.id)
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\.pusatgta6\.id$ [NC]
+    RewriteRule ^ https://pusatgta6.id%{REQUEST_URI} [L,R=301]
+
+    # Blokir eksekusi skrip di folder storage publik
+    RewriteRule ^storage/.*\.(php|phtml|php5|phar|sh)$ - [F,L,NC]
+
+    # LiteSpeed Cache: aktifkan cache publik, bypass otomatis bila cookie login ada
+    <IfModule LiteSpeed>
+        CacheLookup on
+        RewriteCond %{HTTP_COOKIE} pusatgta6_auth=1
+        RewriteRule .* - [E=Cache-Control:no-cache]
+    </IfModule>
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -22,4 +37,11 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>

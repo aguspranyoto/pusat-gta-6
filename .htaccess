@@ -1,0 +1,22 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Paksa HTTPS & non-www canonical (pusatgta6.id)
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\.pusatgta6\.id$ [NC]
+    RewriteRule ^ https://pusatgta6.id%{REQUEST_URI} [L,R=301]
+
+    # Blokir akses publik ke file sensitif & direktori internal Laravel (kecuali .well-known untuk SSL)
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^\. - [F,L]
+    RewriteRule ^(?:app/|bootstrap/|config/|database/|deploy/|docs/|lang/|resources/|routes/|tests/|vendor/|storage/(?:app|framework|logs)/|artisan$|composer\.(?:json|lock)$|package(?:-lock)?\.json$|phpunit\.xml$|vite\.config\.js$|AGENTS\.md$|CLAUDE\.md$|README\.md$) - [F,L,NC]
+
+    # Blokir eksekusi skrip di folder storage publik
+    RewriteRule ^(?:public/)?storage/.*\.(php|phtml|php5|phar|sh)$ - [F,L,NC]
+
+    # Arahkan seluruh request publik ke folder public/ Laravel
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
