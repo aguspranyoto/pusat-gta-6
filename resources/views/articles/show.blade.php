@@ -160,9 +160,9 @@
             @endif
 
             @if (! empty($toc))
-                <nav aria-label="Daftar Isi Artikel" class="koval-sheet p-5 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col">
+                <nav aria-label="Daftar Isi Artikel" class="koval-sheet toc-nav p-5 lg:sticky lg:top-20">
                     <h2 class="koval-label shrink-0 border-b border-[var(--hairline)] pb-2.5">Daftar Isi</h2>
-                    <ul class="mt-3 space-y-2 text-sm lg:min-h-0 lg:overflow-y-auto lg:pr-1">
+                    <ul class="mt-3 space-y-2 text-sm">
                         @foreach ($toc as $item)
                             <li class="{{ $item['level'] === 3 ? 'pl-3.5 text-xs' : '' }}">
                                 <a href="#{{ $item['id'] }}" class="koval-link text-[var(--body)] hover:text-[var(--ink)]">

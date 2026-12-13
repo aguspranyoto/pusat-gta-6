@@ -228,6 +228,31 @@
     border: 1px solid var(--hairline);
 }
 
+/* Sticky article TOC: own capped box, list scrolls inside */
+.toc-nav {
+    display: flex;
+    flex-direction: column;
+    max-height: min(24rem, calc(100vh - 12rem));
+    padding-bottom: 1.25rem;
+}
+
+.toc-nav > h2 {
+    flex-shrink: 0;
+}
+
+.toc-nav > ul {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+@media (min-width: 1024px) {
+    .toc-nav {
+        max-height: min(28rem, calc(100vh - 7rem));
+        padding-bottom: 1.25rem;
+    }
+}
+
 /* Inverse Pure Black Section / Footer */
 .koval-inverse {
     --ink: #ffffff;
