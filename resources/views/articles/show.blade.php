@@ -140,7 +140,7 @@
             </div>
         </article>
 
-        {{-- DOSSIER SIDEBAR (INFOBOX + STICKY TOC + AFFILIATE + RELATED) --}}
+        {{-- DOSSIER SIDEBAR (INFOBOX + TOC + AFFILIATE + RELATED) --}}
         <aside class="space-y-6 lg:col-span-4">
             @if (! empty($infobox))
                 <section aria-label="Dossier Infobox" class="koval-sheet--dashed hidden p-5 lg:block">
@@ -160,7 +160,7 @@
             @endif
 
             @if (! empty($toc))
-                <nav aria-label="Daftar Isi Artikel" class="koval-sheet toc-nav p-5 lg:sticky lg:top-20">
+                <nav aria-label="Daftar Isi Artikel" class="koval-sheet toc-nav p-5">
                     <h2 class="koval-label shrink-0 border-b border-[var(--hairline)] pb-2.5">Daftar Isi</h2>
                     <ul class="mt-3 space-y-2 text-sm">
                         @foreach ($toc as $item)

@@ -228,12 +228,12 @@
     border: 1px solid var(--hairline);
 }
 
-/* Sticky article TOC: own capped box, list scrolls inside */
+/* Article TOC: never clips short lists, scrolls cleanly inside for very long ones */
 .toc-nav {
     display: flex;
     flex-direction: column;
-    max-height: min(24rem, calc(100vh - 12rem));
-    padding-bottom: 1.25rem;
+    max-height: 28rem;
+    overflow: hidden;
 }
 
 .toc-nav > h2 {
@@ -244,21 +244,9 @@
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    max-height: min(16rem, calc(100vh - 18rem));
     padding-right: 0.25rem;
     scroll-padding-bottom: 0.5rem;
     scrollbar-gutter: stable;
-}
-
-@media (min-width: 1024px) {
-    .toc-nav {
-        max-height: min(28rem, calc(100vh - 7rem));
-        padding-bottom: 1.25rem;
-    }
-
-    .toc-nav > ul {
-        max-height: min(22rem, calc(100vh - 13rem));
-    }
 }
 
 /* Inverse Pure Black Section / Footer */
