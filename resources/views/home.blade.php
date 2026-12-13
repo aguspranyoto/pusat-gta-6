@@ -3,20 +3,12 @@
     <section class="grid gap-6 lg:grid-cols-12">
         @if ($leadArticle)
             <article class="koval-sheet group flex flex-col lg:col-span-8">
-                <a href="{{ $leadArticle->publicUrl() }}" class="relative block aspect-[16/9] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--light)]">
-                    <img
-                        src="{{ $leadArticle->thumbnailUrl() ?: asset('images/og-default.jpg') }}"
-                        alt="{{ $leadArticle->title }}"
-                        width="1280"
-                        height="720"
-                        class="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-[1.02]"
-                    >
-                    <span class="koval-tag koval-tag--solid absolute left-4 top-4">
-                        01 / {{ strtoupper($leadArticle->category->shortLabel()) }}
-                    </span>
-                </a>
-
-                <div class="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                <div class="flex flex-1 flex-col justify-between gap-5 p-6 sm:p-8">
+                    <div>
+                        <span class="koval-tag koval-tag--solid">
+                            01 / {{ strtoupper($leadArticle->category->shortLabel()) }}
+                        </span>
+                    </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--quiet)]">
                             <span>{{ ($leadArticle->published_at ?? $leadArticle->created_at)?->translatedFormat('d M Y') }}</span>

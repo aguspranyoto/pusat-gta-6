@@ -184,3 +184,15 @@
 ### Saran Pengembangan Pasca-Launch
 1. **Upgrade Peta Leonida ke Tile Pyramid:** Saat peta resmi GTA 6 dirilis beresolusi sangat besar, pecah `leonida-map.webp` menjadi *XYZ tiles* statis di `public_html/images/map-tiles/` agar loading di HP Indonesia tetap ringan saat zoom maksimal.
 2. **Backup DB & Pembersihan Otomatis:** Jadwalkan backup mingguan MySQL di hPanel serta command pembersihan file media yatim (*orphan files*) untuk penyimpanan jangka panjang.
+
+---
+
+## Fase 5 (Rencana): Rombak Peta Interaktif ala gta6bible.com/map
+*(Skill wajib PERTAMA: aktifkan `reverse-engineer-anything` untuk membedah struktur, layer, data marker, dan pola UX https://gta6bible.com/map/ sebelum menulis kode — tiru pola/UX-nya, jangan salin aset/kode berhak cipta)*
+
+- [ ] Bedah gta6bible.com/map via skill `reverse-engineer-anything`: catat struktur layer peta, skema data marker (kategori, koordinat, popup, filter), pola pencarian, toggle layer, deep-link state (URL hash/query), dan perilaku mobile vs desktop.
+- [ ] Rancang arsitektur baru `/peta` tetap di atas **Leaflet.js v1.9.4** + Blade + Alpine.js (tanpa Node.js runtime di produksi): tile statis `public/images/map-tiles/` bila aset besar, fallback WebP tunggal bila belum ada tile pyramid.
+- [ ] Bangun ulang `MapController` + `/peta/markers.json` (cache + purge tag `module_map`) mengikuti skema hasil reverse-engineering: kategori pin, pencarian instan, filter multi-kategori, popup detail + link artikel panduan terkait, status "Sudah Ditemukan" di `localStorage`, dan deep-link (bagikan tautan ke marker/koordinat).
+- [ ] Samakan pengalaman mobile-first: kontrol filter/search yang tidak menutup peta, popup ramah jempol, loading ringan di HP Indonesia, dan slot iklan tetap CLS-safe.
+- [ ] Update juga teaser **Peta Interaktif di homepage** (`resources/views/home.blade.php` seksi 03): pratinjau, copy, dan CTA "Buka peta Leonida" wajib selaras dengan kemampuan peta baru (filter, pencarian, checklist progres).
+- [ ] Uji: Feature Test endpoint markers + filter, audit `differential-review` untuk data marker UGC, `seo-audit` untuk `/peta`, dan *smoke test* produksi (desktop 1280px, tablet 768px, mobile 375px offline-cache ringan).
