@@ -175,16 +175,19 @@
 
 ## Catatan Pekerjaan Tersisa & Saran Pengembangan
 
-### Belum Dikerjakan / Perlu Verifikasi di Lingkungan Produksi
-- **Deployment & Provisioning Hostinger Business (§4D):** Seluruh langkah hPanel/SSH (MySQL, SSL, symlink `public_html/storage`, Cron Job, dan *smoke test* live) belum dijalankan karena butuh akses langsung server Hostinger.
-- **Verifikasi MySQL 8.0+ / MariaDB Nyata:** Migrasi & test lokal berjalan di SQLite (daemon MySQL belum aktif di mesin lokal); perlu verifikasi `migrate --force` di MySQL Hostinger untuk memastikan seluruh indeks `FULLTEXT` terbentuk mulus.
-- **Integrasi Kredensial Live:** Pengujian nyata Google OAuth Consent Screen (`GOOGLE_CLIENT_ID`/`SECRET`), pengiriman email reset password via SMTP Hostinger (`noreply@pusatgta6.id`), serta penggantian `ADMIN_INITIAL_PASSWORD` sebelum go-live.
-- **Aset Visual Final & Script AdSense:** `public/images/leonida-map.webp`, `public/images/og-default.jpg`, dan gambar sampel masih berupa grafis *generated* GD; ganti dengan karya resmi/peta final resolusi tinggi serta pasang potongan kode Google AdSense asli di `resources/views/components/ad-slot.blade.php` setelah disetujui Google.
-- **Verifikasi Visual Browser Nyata:** Belum dilakukan uji klik/layout langsung di browser nyata (375px/768px/1280px) untuk memeriksa interaksi Leaflet, Alpine lightbox, dan dropdown di perangkat mobile asli.
+### Sudah Diselesaikan Tambahan (Siap Upload Hostinger)
+- [x] Koneksi SMTP Hostinger (`smtp.hostinger.com:465` / `smtps` memakai `admin@pusatgta6.id`) aktif di `.env` & terverifikasi kirim email live.
+- [x] Kredensial Google OAuth Client ID & Secret terpasang di `.env` dan redirect ke `accounts.google.com/o/oauth2/auth` terverifikasi via Feature Test.
+- [x] Lokalisasi Bahasa Indonesia penuh (`lang/id/auth.php`, `passwords.php`, `pagination.php`, `validation.php`).
+- [x] Pencarian `/cari` otomatis menggunakan indeks `FULLTEXT` (`whereFullText`) pada MySQL/MariaDB produksi dengan fallback `LIKE` di SQLite.
+- [x] Pelacakan klik `sponsored_slots` melalui `/sponsor/{sponsoredSlot}/klik` (menambah `clicks_count` & tampil di panel admin).
+- [x] Skrip paket rilis otomatis `deploy/hostinger/package-release.sh` menghasilkan folder `dist/hostinger-release/laravel-app/` dan `dist/hostinger-release/public_html/` siap unggah.
 
-### Saran Peningkatan Pasca-MVP
-1. **Upgrade Pencarian `/cari` ke `MATCH ... AGAINST` MySQL:** Saat data artikel/forum sudah ribuan baris di produksi, tambahkan cabang query `whereFullText` khusus driver `mysql`/`mariadb` (tetap fallback `LIKE` di SQLite) agar relevansi dan kecepatan jauh lebih baik.
-2. **Terjemahan Email & Validasi Laravel (`lang/id/`):** Tambahkan paket lokalisasi Bahasa Indonesia penuh untuk template email Breeze (reset password & verifikasi email) dan pesan validasi bawaan Laravel.
-3. **Pelacakan Klik `sponsored_slots`:** Tambahkan rute redirect ringan `/sponsor/{sponsoredSlot}/klik` (mirip `/mods/{slug}/unduh`) agar kolom `clicks_count` di tabel `sponsored_slots` terisi otomatis sebagai bahan laporan ke pengiklan.
-4. **Upgrade Peta Leonida ke Tile Pyramid:** Ketika peta resmi GTA 6 dirilis beresolusi sangat besar, pecah `leonida-map.webp` menjadi *XYZ tiles* statis di `public_html/images/map-tiles/` agar loading di HP Indonesia tetap ringan saat zoom maksimal.
-5. **Backup DB & Pembersihan Otomatis:** Tambahkan jadwal mingguan backup database MySQL (via hPanel) serta pembersihan file media yatim (*orphan files*) jika suatu saat artikel/mod/fan art dihapus massal.
+### Tersisa Khusus di Server Live Hostinger Business (§4D)
+- **Upload & SSH Provisioning di Hostinger Business:** Unggah isi `dist/hostinger-release/laravel-app/` dan `dist/hostinger-release/public_html/`, lengkapi `.env` produksi (DB MySQL Hostinger + `APP_PUBLIC_PATH`), jalankan `composer install --no-dev`, `migrate --force`, seeder produksi, `storage:link`, `optimize`, `sitemap:generate`, dan pasang Cron Job di hPanel.
+- **Verifikasi MySQL 8.0+ & Browser Live:** Setelah situs aktif di `https://pusatgta6.id`, lakukan *smoke test* langsung di browser (Desktop & Mobile 375px): login Google OAuth, reset password via SMTP, peta interaktif Leaflet, unggah gambar WebP, `/sitemap.xml`, dan cek `403` pada `/storage/test.php`.
+- **Aset Visual Final & Script AdSense:** Ganti `public/images/leonida-map.webp` dan `public/images/og-default.jpg` dengan aset visual final saat tersedia, serta pasang script Google AdSense asli di `resources/views/components/ad-slot.blade.php` setelah akun AdSense disetujui.
+
+### Saran Pengembangan Pasca-Launch
+1. **Upgrade Peta Leonida ke Tile Pyramid:** Saat peta resmi GTA 6 dirilis beresolusi sangat besar, pecah `leonida-map.webp` menjadi *XYZ tiles* statis di `public_html/images/map-tiles/` agar loading di HP Indonesia tetap ringan saat zoom maksimal.
+2. **Backup DB & Pembersihan Otomatis:** Jadwalkan backup mingguan MySQL di hPanel serta command pembersihan file media yatim (*orphan files*) untuk penyimpanan jangka panjang.

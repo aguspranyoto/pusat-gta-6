@@ -67,6 +67,23 @@ class Phase1AuthAndServicesTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_google_oauth_redirect_points_to_google_accounts(): void
+    {
+        config()->set('services.google', [
+            'client_id' => 'test-client-id.apps.googleusercontent.com',
+            'client_secret' => 'test-secret',
+            'redirect' => 'https://pusatgta6.id/auth/google/callback',
+        ]);
+
+        $response = $this->get('/auth/google/redirect');
+
+        $response->assertRedirect();
+        $location = (string) $response->headers->get('Location');
+        $this->assertStringContainsString('accounts.google.com/o/oauth2/auth', $location);
+        $this->assertStringContainsString('test-client-id.apps.googleusercontent.com', $location);
+        $this->assertStringContainsString(urlencode('https://pusatgta6.id/auth/google/callback'), $location);
+    }
+
     public function test_google_oauth_callback_creates_user_and_links_existing_email(): void
     {
         $mockGoogleUser = Mockery::mock(SocialiteUser::class);

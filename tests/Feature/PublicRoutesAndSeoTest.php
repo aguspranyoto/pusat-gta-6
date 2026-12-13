@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Article;
 use App\Models\FanArt;
 use App\Models\Mod;
+use App\Models\SponsoredSlot;
 use App\Models\Thread;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -125,6 +126,14 @@ class PublicRoutesAndSeoTest extends TestCase
         foreach (['/tentang', '/disclaimer', '/kebijakan-privasi', '/ketentuan-layanan', '/kontak', '/iklan'] as $legalUrl) {
             $this->get($legalUrl)->assertOk();
         }
+
+        // Sponsored slot click tracking increments clicks_count and redirects 302
+        $slot = SponsoredSlot::query()->firstOrFail();
+        $initialClicks = $slot->clicks_count;
+        $this->get(route('sponsored.click', $slot))
+            ->assertStatus(302)
+            ->assertRedirect($slot->target_url);
+        $this->assertSame($initialClicks + 1, $slot->refresh()->clicks_count);
 
         $this->get('/halaman-tidak-ada-sama-sekali')
             ->assertNotFound()

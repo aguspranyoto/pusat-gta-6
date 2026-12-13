@@ -35,6 +35,11 @@ Route::middleware('lscache:3600,pages')->group(function (): void {
     Route::get('/iklan', [PageController::class, 'show'])->defaults('page', 'iklan')->name('pages.iklan');
 });
 
+Route::get('/sponsor/{sponsoredSlot}/klik', [PageController::class, 'sponsoredClick'])
+    ->whereNumber('sponsoredSlot')
+    ->middleware('throttle:download-mod')
+    ->name('sponsored.click');
+
 // 4. Autentikasi (Breeze + Google Socialite)
 require __DIR__.'/auth.php';
 

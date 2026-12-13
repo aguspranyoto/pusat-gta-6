@@ -59,8 +59,8 @@
                     <h2>Hubungi Tim Redaksi &amp; Moderasi</h2>
                     <p>Untuk koreksi data ensiklopedia, laporan hak cipta/DMCA, laporan tautan mod rusak, atau masukan fitur portal, silakan kirim email ke:</p>
                     <blockquote>
-                        <strong>Email Redaksi:</strong> <code>redaksi@pusatgta6.id</code><br>
-                        <strong>Email Moderasi &amp; Hak Cipta:</strong> <code>noreply@pusatgta6.id</code>
+                        <strong>Email Redaksi &amp; Admin:</strong> <code>admin@pusatgta6.id</code><br>
+                        <strong>Domain Resmi:</strong> <code>https://pusatgta6.id</code>
                     </blockquote>
                     <p>Jika Anda menemukan pelanggaran pada thread forum, balasan, mod, atau galeri, gunakan tombol <strong>Laporkan</strong> langsung di halaman terkait agar segera masuk ke antrean moderator.</p>
                 @elseif ($pageKey === 'iklan')

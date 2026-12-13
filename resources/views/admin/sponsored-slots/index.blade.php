@@ -11,6 +11,7 @@
                     <th class="px-4 py-3">Judul &amp; URL</th>
                     <th class="px-4 py-3">Penempatan</th>
                     <th class="px-4 py-3">Tipe</th>
+                    <th class="px-4 py-3">Klik</th>
                     <th class="px-4 py-3">Status</th>
                     <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
@@ -24,6 +25,7 @@
                         </td>
                         <td class="px-4 py-3 font-mono text-xs">{{ $slot->placement }}</td>
                         <td class="px-4 py-3 text-xs">{{ $slot->slot_type }} ({{ $slot->badge_label }})</td>
+                        <td class="px-4 py-3 font-mono text-xs tabular-nums">{{ number_format($slot->clicks_count) }}</td>
                         <td class="px-4 py-3 text-xs">{{ $slot->is_active ? 'Aktif' : 'Nonaktif' }}</td>
                         <td class="px-4 py-3 text-right">
                             <div class="inline-flex gap-2 text-xs">

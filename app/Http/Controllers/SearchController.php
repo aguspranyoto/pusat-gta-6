@@ -7,6 +7,7 @@ use App\Models\FanArt;
 use App\Models\Mod;
 use App\Models\Thread;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class SearchController extends Controller
@@ -27,12 +28,19 @@ class SearchController extends Controller
 
         if (mb_strlen($query) >= 2) {
             $like = '%'.str_replace(['%', '_'], ['\\%', '\\_'], $query).'%';
+            $useFullText = mb_strlen($query) >= 3
+                && in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true);
 
             if ($type === 'semua' || $type === 'artikel') {
                 $articles = Article::query()
                     ->published()
-                    ->where(function ($q) use ($like): void {
-                        $q->where('title', 'like', $like)->orWhere('excerpt', 'like', $like);
+                    ->where(function ($q) use ($query, $like, $useFullText): void {
+                        if ($useFullText) {
+                            $q->whereFullText(['title', 'excerpt'], $query)
+                                ->orWhere('title', 'like', $like);
+                        } else {
+                            $q->where('title', 'like', $like)->orWhere('excerpt', 'like', $like);
+                        }
                     })
                     ->with('author:id,name,username')
                     ->latest('published_at')
@@ -42,8 +50,13 @@ class SearchController extends Controller
 
             if ($type === 'semua' || $type === 'forum') {
                 $threads = Thread::query()
-                    ->where(function ($q) use ($like): void {
-                        $q->where('title', 'like', $like)->orWhere('body', 'like', $like);
+                    ->where(function ($q) use ($query, $like, $useFullText): void {
+                        if ($useFullText) {
+                            $q->whereFullText(['title', 'body'], $query)
+                                ->orWhere('title', 'like', $like);
+                        } else {
+                            $q->where('title', 'like', $like)->orWhere('body', 'like', $like);
+                        }
                     })
                     ->with(['user:id,name,username,reputation_points', 'category:id,name,slug'])
                     ->latest('last_activity_at')
@@ -54,10 +67,15 @@ class SearchController extends Controller
             if ($type === 'semua' || $type === 'mod') {
                 $mods = Mod::query()
                     ->approved()
-                    ->where(function ($q) use ($like): void {
-                        $q->where('title', 'like', $like)
-                            ->orWhere('summary', 'like', $like)
-                            ->orWhere('creator_name', 'like', $like);
+                    ->where(function ($q) use ($query, $like, $useFullText): void {
+                        if ($useFullText) {
+                            $q->whereFullText(['title', 'summary', 'creator_name'], $query)
+                                ->orWhere('title', 'like', $like);
+                        } else {
+                            $q->where('title', 'like', $like)
+                                ->orWhere('summary', 'like', $like)
+                                ->orWhere('creator_name', 'like', $like);
+                        }
                     })
                     ->latest('approved_at')
                     ->limit($type === 'mod' ? 20 : 6)

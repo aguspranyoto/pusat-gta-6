@@ -2,10 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SponsoredSlot;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
+    public function sponsoredClick(SponsoredSlot $sponsoredSlot): RedirectResponse
+    {
+        abort_unless($sponsoredSlot->is_active, 404);
+
+        $sponsoredSlot->increment('clicks_count');
+
+        return redirect()->away($sponsoredSlot->target_url, 302);
+    }
+
     public function show(string $page): View
     {
         $pages = [

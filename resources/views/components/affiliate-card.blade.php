@@ -13,7 +13,7 @@
             <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">{{ $slotItem->description }}</p>
         @endif
         <a
-            href="{{ $slotItem->target_url }}"
+            href="{{ route('sponsored.click', $slotItem) }}"
             target="_blank"
             rel="sponsored nofollow noopener noreferrer"
             class="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-amber-400/40 bg-amber-500/15 px-4 py-2 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/25"
