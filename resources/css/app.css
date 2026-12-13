@@ -243,8 +243,8 @@
 .toc-nav > ul {
     flex: 1 1 auto;
     min-height: 0;
-    max-height: inherit;
     overflow-y: auto;
+    max-height: min(16rem, calc(100vh - 18rem));
     padding-right: 0.25rem;
     scroll-padding-bottom: 0.5rem;
     scrollbar-gutter: stable;
@@ -254,6 +254,10 @@
     .toc-nav {
         max-height: min(28rem, calc(100vh - 7rem));
         padding-bottom: 1.25rem;
+    }
+
+    .toc-nav > ul {
+        max-height: min(22rem, calc(100vh - 13rem));
     }
 }
 
