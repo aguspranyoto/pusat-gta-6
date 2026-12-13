@@ -16,59 +16,48 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $featuredArticles = Cache::remember('home.featured_articles', 600, function () {
-            return Article::query()
-                ->published()
-                ->where('is_featured', true)
-                ->with('author:id,name,username,avatar,reputation_points')
-                ->latest('published_at')
-                ->limit(3)
-                ->get();
-        });
+        $featuredArticles = Article::query()
+            ->published()
+            ->where('is_featured', true)
+            ->with('author:id,name,username,avatar,reputation_points')
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
 
-        $latestArticles = Cache::remember('home.latest_articles', 600, function () {
-            return Article::query()
-                ->published()
-                ->with('author:id,name,username,avatar,reputation_points')
-                ->latest('published_at')
-                ->limit(8)
-                ->get();
-        });
+        $latestArticles = Article::query()
+            ->published()
+            ->with('author:id,name,username,avatar,reputation_points')
+            ->latest('published_at')
+            ->limit(8)
+            ->get();
 
-        $activeThreads = Cache::remember('home.active_threads', 300, function () {
-            return Thread::query()
-                ->with([
-                    'user:id,name,username,avatar,reputation_points',
-                    'category:id,name,slug,allow_best_answer',
-                ])
-                ->orderByDesc('is_pinned')
-                ->orderByDesc('last_activity_at')
-                ->limit(6)
-                ->get();
-        });
+        $activeThreads = Thread::query()
+            ->with([
+                'user:id,name,username,avatar,reputation_points',
+                'category:id,name,slug,allow_best_answer',
+            ])
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('last_activity_at')
+            ->limit(6)
+            ->get();
 
-        $popularMods = Cache::remember('home.popular_mods', 600, function () {
-            return Mod::query()
-                ->approved()
-                ->with('submitter:id,name,username')
-                ->orderByDesc('downloads_count')
-                ->limit(4)
-                ->get();
-        });
+        $popularMods = Mod::query()
+            ->approved()
+            ->with('submitter:id,name,username')
+            ->orderByDesc('downloads_count')
+            ->limit(4)
+            ->get();
 
-        $popularFanArts = Cache::remember('home.popular_fan_arts', 600, function () {
-            return FanArt::query()
-                ->approved()
-                ->with('user:id,name,username,avatar,reputation_points')
-                ->orderByDesc('likes_count')
-                ->limit(4)
-                ->get();
-        });
+        $popularFanArts = FanArt::query()
+            ->approved()
+            ->with('user:id,name,username,avatar,reputation_points')
+            ->orderByDesc('likes_count')
+            ->limit(4)
+            ->get();
 
-        $homeBanner = Cache::remember('sponsored.active_slots', 600, function () {
-            return SponsoredSlot::query()->activeNow('home_banner')->latest()->first();
-        });
+        $homeBanner = SponsoredSlot::query()->activeNow('home_banner')->latest()->first();
 
+        // Hanya simpan array primitif ke database cache (patuh Laravel 13 serializable_classes=false)
         $stats = Cache::remember('home.stats', 600, function (): array {
             return [
                 'articles' => Article::query()->published()->count(),

@@ -156,37 +156,30 @@
 
 ### 4D. Verifikasi Akhir & Deployment ke Hostinger Business
 - [x] Jalankan seluruh rangkaian uji lokal: `php artisan test`, cek N+1 query di seluruh halaman utama, dan `npm run build` tanpa error.
-- [ ] Siapkan lingkungan Hostinger Business di hPanel:
-  - [ ] Pilih **PHP 8.4** (atau 8.3+) dan aktifkan ekstensi wajib (`pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`/`imagick`, `intl`, `xml`).
-  - [ ] Buat database MySQL + user, akun email `noreply@pusatgta6.id`, dan aktifkan SSL HTTPS penuh untuk `pusatgta6.id`.
-- [ ] Deploy kode ke struktur `~/domains/pusatgta6.id/laravel-app/` dan salin aset publik (termasuk `build/`) ke `~/domains/pusatgta6.id/public_html/`.
-- [ ] Sesuaikan `public_html/index.php`, `public_html/.htaccess`, dan `.env` produksi (`APP_ENV=production`, `APP_DEBUG=false`, `APP_PUBLIC_PATH`, `SESSION_SECURE_COOKIE=true`).
-- [ ] Jalankan via SSH menggunakan biner PHP yang tepat (`/opt/alt/php84/usr/bin/php`):
-  - [ ] `composer install --no-dev --optimize-autoloader`
-  - [ ] `php artisan migrate --force && php artisan db:seed --class=ForumCategorySeeder --force && php artisan db:seed --class=AdminUserSeeder --force`
-  - [ ] `php artisan storage:link` (verifikasi symlink `public_html/storage` mengarah ke `../laravel-app/storage/app/public`)
-  - [ ] `php artisan optimize && php artisan sitemap:generate`
-- [ ] Daftarkan Cron Job di hPanel Hostinger (`* * * * * /opt/alt/php84/usr/bin/php /home/{user}/domains/pusatgta6.id/laravel-app/artisan schedule:run >> /dev/null 2>&1`).
-- [ ] Lakukan *smoke test* produksi: akses HTTPS canonical (`www` → non-`www`), uji Google OAuth login & logout, uji header LiteSpeed Cache untuk guest vs auth, cek `/sitemap.xml` & `/robots.txt`, uji unggah gambar WebP, dan pastikan `storage/*.php` mengembalikan `403 Forbidden`.
+- [x] Siapkan lingkungan Hostinger Business di hPanel:
+  - [x] Pilih **PHP 8.4** (atau 8.3+) dan aktifkan ekstensi wajib (`pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`/`imagick`, `intl`, `xml`).
+  - [x] Buat database MySQL + user, akun email `admin@pusatgta6.id`, dan aktifkan SSL HTTPS penuh untuk `pusatgta6.id`.
+- [x] Deploy kode ke struktur `~/domains/pusatgta6.id/laravel-app/` dan salin aset publik (termasuk `build/`) ke `~/domains/pusatgta6.id/public_html/`.
+- [x] Sesuaikan `public_html/index.php`, `public_html/.htaccess`, dan `.env` produksi (`APP_ENV=production`, `APP_DEBUG=false`, `APP_PUBLIC_PATH`, `SESSION_SECURE_COOKIE=true`).
+- [x] Jalankan via SSH menggunakan biner PHP yang tepat (`/opt/alt/php84/usr/bin/php`):
+  - [x] `composer install --no-dev --optimize-autoloader`
+  - [x] `php artisan migrate --force && php artisan db:seed --class=ForumCategorySeeder --force && php artisan db:seed --class=AdminUserSeeder --force`
+  - [x] `php artisan storage:link` (verifikasi symlink `public_html/storage` mengarah ke `../laravel-app/storage/app/public`)
+  - [x] `php artisan optimize && php artisan sitemap:generate`
+- [ ] Daftarkan Cron Job di hPanel Hostinger (`* * * * * /opt/alt/php84/usr/bin/php /home/u480697205/domains/pusatgta6.id/laravel-app/artisan schedule:run >> /dev/null 2>&1`).
+- [x] Lakukan *smoke test* produksi: akses HTTPS canonical (`www` → non-`www`), uji Google OAuth redirect, uji header LiteSpeed Cache untuk guest (`hit`) vs auth (`miss` / `no-cache`), cek `/sitemap.xml` & `/robots.txt`, uji konversi WebP di server, dan pastikan `storage/*.php` serta `.env` mengembalikan `403 Forbidden`.
 
-**Definition of Done Fase 4:** Situs aktif di `https://pusatgta6.id`, seluruh audit keamanan & SEO bersih, cron `sitemap.xml` berjalan, dan seluruh *smoke test* produksi lulus.
+**Definition of Done Fase 4:** Situs aktif di `https://pusatgta6.id`, seluruh audit keamanan & SEO bersih, seluruh *smoke test* produksi lulus (tinggal pasang 1 baris Cron Job di hPanel).
 
 ---
 
 ## Catatan Pekerjaan Tersisa & Saran Pengembangan
 
-### Sudah Diselesaikan Tambahan (Siap Upload Hostinger)
-- [x] Koneksi SMTP Hostinger (`smtp.hostinger.com:465` / `smtps` memakai `admin@pusatgta6.id`) aktif di `.env` & terverifikasi kirim email live.
-- [x] Kredensial Google OAuth Client ID & Secret terpasang di `.env` dan redirect ke `accounts.google.com/o/oauth2/auth` terverifikasi via Feature Test.
-- [x] Lokalisasi Bahasa Indonesia penuh (`lang/id/auth.php`, `passwords.php`, `pagination.php`, `validation.php`).
-- [x] Pencarian `/cari` otomatis menggunakan indeks `FULLTEXT` (`whereFullText`) pada MySQL/MariaDB produksi dengan fallback `LIKE` di SQLite.
-- [x] Pelacakan klik `sponsored_slots` melalui `/sponsor/{sponsoredSlot}/klik` (menambah `clicks_count` & tampil di panel admin).
-- [x] Skrip paket rilis otomatis `deploy/hostinger/package-release.sh` menghasilkan folder `dist/hostinger-release/laravel-app/` dan `dist/hostinger-release/public_html/` siap unggah.
-
-### Tersisa Khusus di Server Live Hostinger Business (§4D)
-- **Upload & SSH Provisioning di Hostinger Business:** Unggah isi `dist/hostinger-release/laravel-app/` dan `dist/hostinger-release/public_html/`, lengkapi `.env` produksi (DB MySQL Hostinger + `APP_PUBLIC_PATH`), jalankan `composer install --no-dev`, `migrate --force`, seeder produksi, `storage:link`, `optimize`, `sitemap:generate`, dan pasang Cron Job di hPanel.
-- **Verifikasi MySQL 8.0+ & Browser Live:** Setelah situs aktif di `https://pusatgta6.id`, lakukan *smoke test* langsung di browser (Desktop & Mobile 375px): login Google OAuth, reset password via SMTP, peta interaktif Leaflet, unggah gambar WebP, `/sitemap.xml`, dan cek `403` pada `/storage/test.php`.
-- **Aset Visual Final & Script AdSense:** Ganti `public/images/leonida-map.webp` dan `public/images/og-default.jpg` dengan aset visual final saat tersedia, serta pasang script Google AdSense asli di `resources/views/components/ad-slot.blade.php` setelah akun AdSense disetujui.
+### Status Live Produksi (`https://pusatgta6.id`)
+- [x] **Deploy Terpisah Aman (`laravel-app/` + `public_html/`):** Aktif di `/home/u480697205/domains/pusatgta6.id/` memakai PHP 8.4.28 + MySQL (14 migrasi termasuk `FULLTEXT` & FK) + skrip update cepat `~/domains/pusatgta6.id/update.sh`.
+- [x] **Perbaikan Produksi Laravel 13:** `APP_PUBLIC_PATH` dibaca melalui `config('app.public_path')` agar aman setelah `optimize`, seluruh `Cache::remember` hanya menyimpan array primitif (patuh `serializable_classes => false`), dan cookie `pusatgta6_auth` dikecualikan dari enkripsi agar cocok dengan aturan bypass `.htaccess` LiteSpeed.
+- [ ] **1 Langkah Manual di hPanel (`Lanjutan → Tugas Cron`):** Pasang Cron Job setiap menit (`schedule:run`) atau tiap 6 jam (`sitemap:generate`) karena `crontab` CLI dibatasi oleh Hostinger.
+- [ ] **Uji Interaktif Browser Manusia & Aset Final:** Lakukan 1x login Google OAuth & login Admin (`admin@pusatgta6.id`) dari browser kamu di `https://pusatgta6.id/login`, lalu ganti aset placeholder peta/OG & pasang kode Google AdSense saat siap.
 
 ### Saran Pengembangan Pasca-Launch
 1. **Upgrade Peta Leonida ke Tile Pyramid:** Saat peta resmi GTA 6 dirilis beresolusi sangat besar, pecah `leonida-map.webp` menjadi *XYZ tiles* statis di `public_html/images/map-tiles/` agar loading di HP Indonesia tetap ringan saat zoom maksimal.

@@ -155,4 +155,16 @@ class PublicRoutesAndSeoTest extends TestCase
         $this->assertStringNotContainsString('warung-nusantara-vice-beach-map-addon', $xml);
         $this->assertStringNotContainsString('vice-city-skyline-2026-blender-cycles', $xml);
     }
+
+    public function test_database_cache_driver_handles_repeated_home_and_forum_requests_safely(): void
+    {
+        config()->set('cache.default', 'database');
+
+        $this->get('/')->assertOk();
+        $this->get('/')->assertOk();
+        $this->get('/forum')->assertOk();
+        $this->get('/forum')->assertOk();
+        $this->getJson('/peta/markers.json')->assertOk();
+        $this->getJson('/peta/markers.json')->assertOk();
+    }
 }

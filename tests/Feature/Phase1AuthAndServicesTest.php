@@ -44,7 +44,7 @@ class Phase1AuthAndServicesTest extends TestCase
         ]);
 
         $response->assertRedirect('/dashboard');
-        $response->assertCookie('pusatgta6_auth', '1');
+        $response->assertPlainCookie('pusatgta6_auth', '1');
 
         $user = User::query()->where('email', 'warga.baru@example.com')->firstOrFail();
         $this->assertNotSame('rockstar', $user->username);
@@ -100,7 +100,7 @@ class Phase1AuthAndServicesTest extends TestCase
         $response = $this->get('/auth/google/callback');
 
         $response->assertRedirect('/');
-        $response->assertCookie('pusatgta6_auth', '1');
+        $response->assertPlainCookie('pusatgta6_auth', '1');
         $this->assertAuthenticated();
 
         $user = User::query()->where('email', 'lucia.fan@example.com')->firstOrFail();

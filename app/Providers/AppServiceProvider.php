@@ -21,16 +21,16 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(LiteSpeedPurgeService::class);
-
-        $customPublicPath = env('APP_PUBLIC_PATH');
-
-        if (is_string($customPublicPath) && trim($customPublicPath) !== '') {
-            $this->app->usePublicPath(rtrim($customPublicPath, '/'));
-        }
     }
 
     public function boot(): void
     {
+        $customPublicPath = config('app.public_path');
+
+        if (is_string($customPublicPath) && trim($customPublicPath) !== '') {
+            $this->app->usePublicPath(rtrim($customPublicPath, '/'));
+        }
+
         Carbon::setLocale(config('app.locale', 'id'));
 
         Model::preventLazyLoading(! $this->app->isProduction());

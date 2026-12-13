@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ForumCategory;
 use App\Models\SponsoredSlot;
 use App\Models\Thread;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
@@ -17,12 +18,7 @@ class ForumController extends Controller
         $sort = (string) $request->query('urut', 'terbaru');
         $search = trim((string) $request->query('q', ''));
 
-        $categories = Cache::remember('forum.categories_with_counts', 900, function () {
-            return ForumCategory::query()
-                ->withCount('threads')
-                ->orderBy('sort_order')
-                ->get();
-        });
+        $categories = $this->categoriesWithCachedCounts();
 
         $threadsQuery = Thread::query()
             ->with([
@@ -69,12 +65,7 @@ class ForumController extends Controller
         $sort = (string) $request->query('urut', 'terbaru');
         $filter = (string) $request->query('filter', 'semua');
 
-        $categories = Cache::remember('forum.categories_with_counts', 900, function () {
-            return ForumCategory::query()
-                ->withCount('threads')
-                ->orderBy('sort_order')
-                ->get();
-        });
+        $categories = $this->categoriesWithCachedCounts();
 
         $threadsQuery = Thread::query()
             ->where('category_id', $category->id)
@@ -112,5 +103,29 @@ class ForumController extends Controller
                 ],
             ],
         ]);
+    }
+
+    /**
+     * @return Collection<int, ForumCategory>
+     */
+    private function categoriesWithCachedCounts(): Collection
+    {
+        /** @var array<int, int> $counts */
+        $counts = Cache::remember('forum.categories_with_counts', 900, function (): array {
+            return Thread::query()
+                ->selectRaw('category_id, COUNT(*) as total')
+                ->groupBy('category_id')
+                ->pluck('total', 'category_id')
+                ->map(fn ($v): int => (int) $v)
+                ->all();
+        });
+
+        $categories = ForumCategory::query()->orderBy('sort_order')->get();
+
+        foreach ($categories as $cat) {
+            $cat->setAttribute('threads_count', $counts[$cat->id] ?? 0);
+        }
+
+        return $categories;
     }
 }
