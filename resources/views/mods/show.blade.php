@@ -32,7 +32,7 @@
                             @click="lightboxUrl = @js($screenshots[0]['url']); lightboxAlt = @js($screenshots[0]['alt'])"
                             class="block w-full overflow-hidden border border-[var(--border)] bg-[var(--light)]"
                         >
-                            <img src="{{ $screenshots[0]['url'] }}" alt="{{ $screenshots[0]['alt'] }}" width="{{ $screenshots[0]['width'] }}" height="{{ $screenshots[0]['height'] }}" class="aspect-video w-full object-cover grayscale">
+                            <img src="{{ $screenshots[0]['url'] }}" alt="{{ $screenshots[0]['alt'] }}" width="{{ $screenshots[0]['width'] }}" height="{{ $screenshots[0]['height'] }}" class="aspect-video w-full object-cover">
                         </button>
 
                         @if (count($screenshots) > 1)
@@ -43,7 +43,7 @@
                                         @click="lightboxUrl = @js($shot['url']); lightboxAlt = @js($shot['alt'])"
                                         class="overflow-hidden border border-[var(--border)] bg-[var(--light)] transition-colors hover:border-[var(--ink)]"
                                     >
-                                        <img src="{{ $shot['url'] }}" alt="{{ $shot['alt'] }}" loading="lazy" class="aspect-video w-full object-cover grayscale">
+                                        <img src="{{ $shot['url'] }}" alt="{{ $shot['alt'] }}" loading="lazy" class="aspect-video w-full object-cover">
                                     </button>
                                 @endforeach
                             </div>

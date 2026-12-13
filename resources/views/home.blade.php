@@ -139,7 +139,7 @@
                             loading="lazy"
                             width="640"
                             height="360"
-                            class="h-full w-full object-cover grayscale transition duration-300 group-hover:scale-[1.03]"
+                            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         >
                         <span class="koval-tag koval-tag--solid absolute left-3 top-3">
                             {{ strtoupper($article->category->shortLabel()) }}
@@ -235,7 +235,7 @@
                             loading="lazy"
                             width="800"
                             height="600"
-                            class="h-full w-full object-cover grayscale"
+                            class="h-full w-full object-cover"
                         >
                     </a>
                     <h2 class="mt-4 text-xl font-bold text-[var(--ink)]">
@@ -277,7 +277,7 @@
                             loading="lazy"
                             width="640"
                             height="360"
-                            class="h-full w-full object-cover grayscale transition duration-300 group-hover:scale-[1.03]"
+                            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         >
                         <span class="koval-tag koval-tag--solid absolute right-3 top-3">
                             {{ $mod->external_host }}
@@ -325,7 +325,7 @@
                             loading="lazy"
                             width="640"
                             height="480"
-                            class="h-full w-full object-cover grayscale transition duration-300 group-hover:scale-[1.03]"
+                            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         >
                         <span class="koval-tag absolute left-3 top-3">
                             {{ $art->style_category->label() }}

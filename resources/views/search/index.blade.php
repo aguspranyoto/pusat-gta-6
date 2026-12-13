@@ -117,7 +117,7 @@
                         <div class="mt-3 grid gap-4 sm:grid-cols-3">
                             @foreach ($fanArts as $art)
                                 <a href="{{ route('gallery.show', $art) }}" class="koval-sheet group block overflow-hidden">
-                                    <img src="{{ $art->imageUrl() }}" alt="{{ $art->title }}" loading="lazy" class="aspect-video w-full border-b border-[var(--hairline)] object-cover grayscale">
+                                    <img src="{{ $art->imageUrl() }}" alt="{{ $art->title }}" loading="lazy" class="aspect-video w-full border-b border-[var(--hairline)] object-cover">
                                     <div class="flex items-start justify-between gap-2 p-3">
                                         <div class="min-w-0">
                                             <h3 class="truncate text-sm font-semibold text-[var(--ink)]"><span class="koval-link">{{ $art->title }}</span></h3>

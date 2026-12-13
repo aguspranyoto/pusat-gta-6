@@ -79,7 +79,7 @@
                         alt="{{ $article->title }}"
                         width="1280"
                         height="720"
-                        class="aspect-video w-full object-cover grayscale"
+                        class="aspect-video w-full object-cover"
                     >
                 </figure>
             @endif

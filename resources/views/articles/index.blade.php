@@ -45,7 +45,7 @@
                                     loading="lazy"
                                     width="640"
                                     height="360"
-                                    class="h-full w-full object-cover grayscale transition duration-300 group-hover:scale-[1.03]"
+                                    class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                                 >
                             </a>
                             <div class="flex flex-1 flex-col p-5">

@@ -65,7 +65,7 @@ function buildPopupNode(marker, isFound, onToggleFound) {
         const img = document.createElement('img');
         img.src = marker.image_url;
         img.alt = marker.title;
-        img.className = 'aspect-video w-full border border-black/30 object-cover grayscale';
+        img.className = 'aspect-video w-full border border-black/30 object-cover';
         root.appendChild(img);
     }
 
