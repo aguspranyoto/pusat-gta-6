@@ -5,8 +5,8 @@ import 'leaflet/dist/leaflet.css';
 window.L = L;
 
 const STORAGE_FOUND_KEY = 'pusatgta6_found_markers_v1';
-const STORAGE_PREFS_KEY = 'pusatgta6_map_prefs_v3';
-const STORAGE_CACHE_KEY = 'pusatgta6_markers_cache_v3';
+const STORAGE_PREFS_KEY = 'pusatgta6_map_prefs_v4';
+const STORAGE_CACHE_KEY = 'pusatgta6_markers_cache_v4';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
 // Vibrant color-coded icon palette inspired by modern open-world interactive atlases
@@ -205,7 +205,39 @@ window.leonidaMapApp = function (config) {
     const tileMode = config.tiles?.mode === 'tiles' && typeof config.tiles?.template === 'string' && config.tiles.template !== ''
         ? 'tiles'
         : 'image';
-    const tileSize = Number(config.tiles?.tileSize || 256);
+    const tileSize = Number(config.tiles?.tileSize || 512);
+    const tileMaxNativeZoom = Number(config.tiles?.maxZoom ?? 4);
+
+    // Keep ALL Leaflet instances strictly OUTSIDE Alpine's reactive Proxy.
+    // Proxying L.Map / L.LayerGroup / L.Marker breaks Leaflet's internal map/event identity checks during zoom!
+    let map = null;
+    let baseLayer = null;
+    let markersLayer = null;
+    let zonesLayer = null;
+    let gridLayer = null;
+    let urlSyncTimer = null;
+
+    function toMapLatLng(lat, lng) {
+        if (tileMode === 'tiles') {
+            const tileLat = ((Number(lat) / logicalSize) - 1) * tileSize;
+            const tileLng = (Number(lng) / logicalSize) * tileSize;
+            return [tileLat, tileLng];
+        }
+        return [Number(lat), Number(lng)];
+    }
+
+    function fromMapLatLng(latlng) {
+        if (tileMode === 'tiles') {
+            return {
+                lat: Math.round(clamp(((latlng.lat / tileSize) + 1) * logicalSize, 0, logicalSize)),
+                lng: Math.round(clamp((latlng.lng / tileSize) * logicalSize, 0, logicalSize)),
+            };
+        }
+        return {
+            lat: Math.round(clamp(latlng.lat, 0, logicalSize)),
+            lng: Math.round(clamp(latlng.lng, 0, logicalSize)),
+        };
+    }
 
     return {
         config,
@@ -226,7 +258,6 @@ window.leonidaMapApp = function (config) {
         showGrid: Boolean(savedPrefs.showGrid),
         foundIds: loadFoundIds(),
 
-        // Floating UI states — drawer collapsed by default so full-screen Leonida map shines immediately
         drawerOpen: false,
         activeTab: 'filter',
         layersPopoverOpen: false,
@@ -239,46 +270,10 @@ window.leonidaMapApp = function (config) {
         loadError: '',
         toastMessage: '',
         toastTimer: null,
-        cursorCoords: { x: 740, y: 720 },
-        currentZoom: Number(config.defaultZoom || 2.5),
+        cursorCoords: { x: 700, y: 700 },
+        currentZoom: Number(config.defaultZoom || 1.5),
         tileMode,
-
-        // Leaflet handles
-        map: null,
-        baseLayer: null,
-        markersLayer: null,
-        zonesLayer: null,
-        gridLayer: null,
-        leafletMarkers: {},
-        urlSyncTimer: null,
         pendingDeepLink: null,
-
-        /**
-         * Convert logical DB coordinates [lat: 0..1400 (bottom->top), lng: 0..1400 (left->right)]
-         * into Leaflet CRS.Simple coordinates. For XYZ tiles (maxNativeZoom 4 -> 4096px = 256 world units),
-         * lat maps to [-256..0] and lng maps to [0..256] with exact 1:1 aspect ratio.
-         */
-        toMapLatLng(lat, lng) {
-            if (this.tileMode === 'tiles') {
-                const tileLat = ((Number(lat) / logicalSize) - 1) * tileSize;
-                const tileLng = (Number(lng) / logicalSize) * tileSize;
-                return [tileLat, tileLng];
-            }
-            return [Number(lat), Number(lng)];
-        },
-
-        fromMapLatLng(latlng) {
-            if (this.tileMode === 'tiles') {
-                return {
-                    lat: Math.round(clamp(((latlng.lat / tileSize) + 1) * logicalSize, 0, logicalSize)),
-                    lng: Math.round(clamp((latlng.lng / tileSize) * logicalSize, 0, logicalSize)),
-                };
-            }
-            return {
-                lat: Math.round(clamp(latlng.lat, 0, logicalSize)),
-                lng: Math.round(clamp(latlng.lng, 0, logicalSize)),
-            };
-        },
 
         async init() {
             this.pendingDeepLink = this.parseUrlState();
@@ -327,19 +322,20 @@ window.leonidaMapApp = function (config) {
         },
 
         initLeaflet() {
-            const isTiles = this.tileMode === 'tiles';
-            const minZoom = isTiles ? 1.5 : -1;
-            const maxZoom = isTiles ? 5 : 2.5;
+            const isTiles = tileMode === 'tiles';
+            const minZoom = isTiles ? 0.5 : -1;
+            const maxZoom = isTiles ? tileMaxNativeZoom + 0.5 : 2.5;
             const maxBounds = isTiles
-                ? [[-tileSize - 32, -48], [32, tileSize + 48]]
+                ? [[-tileSize - 48, -96], [48, tileSize + 96]]
                 : [[-180, -220], [logicalSize + 180, logicalSize + 220]];
 
-            this.map = L.map(this.$refs.mapContainer, {
+            map = L.map(this.$refs.mapContainer, {
                 crs: L.CRS.Simple,
                 minZoom,
                 maxZoom,
-                zoomSnap: 0.25,
+                zoomSnap: 0.5,
                 zoomDelta: 0.5,
+                wheelPxPerZoomLevel: 90,
                 maxBounds,
                 maxBoundsViscosity: 0.75,
                 preferCanvas: true,
@@ -349,66 +345,75 @@ window.leonidaMapApp = function (config) {
 
             this.mountBaseLayer();
             this.fitLeonidaOverview(false);
-            this.currentZoom = Number(this.map.getZoom().toFixed(2));
+            this.currentZoom = Number(map.getZoom().toFixed(2));
 
-            this.gridLayer = L.layerGroup().addTo(this.map);
-            this.zonesLayer = L.layerGroup().addTo(this.map);
-            this.markersLayer = L.layerGroup().addTo(this.map);
+            gridLayer = L.layerGroup().addTo(map);
+            zonesLayer = L.layerGroup().addTo(map);
+            markersLayer = L.layerGroup().addTo(map);
 
-            this.map.on('mousemove', (e) => {
-                const pt = this.fromMapLatLng(e.latlng);
+            map.on('mousemove', (e) => {
+                const pt = fromMapLatLng(e.latlng);
                 this.cursorCoords = { x: pt.lng, y: pt.lat };
             });
 
-            this.map.on('zoomend moveend', () => {
-                this.currentZoom = Number(this.map.getZoom().toFixed(2));
+            map.on('zoom zoomend viewreset', () => {
+                if (markersLayer) {
+                    markersLayer.eachLayer((layer) => {
+                        if (typeof layer.update === 'function') {
+                            layer.update();
+                        }
+                    });
+                }
+            });
+
+            map.on('zoomend moveend', () => {
+                this.currentZoom = Number(map.getZoom().toFixed(2));
                 this.scheduleUrlSync();
             });
 
-            this.map.on('click', () => {
+            map.on('click', () => {
                 this.layersPopoverOpen = false;
             });
         },
 
         fitLeonidaOverview(animate = true) {
-            if (!this.map) {
+            if (!map) {
                 return;
             }
-            // Frame the core Leonida landmass nicely (Vice City, VCIA, Vice Beach, Kelly, Gellhorn, Keys)
-            const sw = this.toMapLatLng(110, 310);
-            const ne = this.toMapLatLng(1285, 1125);
-            this.map.fitBounds([sw, ne], {
-                padding: [16, 16],
+            const sw = toMapLatLng(145, 340);
+            const ne = toMapLatLng(1250, 1085);
+            map.fitBounds([sw, ne], {
+                padding: [18, 18],
                 animate: animate && !prefersReducedMotion(),
             });
         },
 
         mountBaseLayer() {
-            if (!this.map) {
+            if (!map) {
                 return;
             }
-            if (this.baseLayer) {
-                this.map.removeLayer(this.baseLayer);
-                this.baseLayer = null;
+            if (baseLayer) {
+                map.removeLayer(baseLayer);
+                baseLayer = null;
             }
 
-            if (this.tileMode === 'tiles') {
+            if (tileMode === 'tiles') {
                 const tiles = config.tiles || {};
                 const tileUrl = tiles.template.replace('{layer}', 'clean');
-                this.baseLayer = L.tileLayer(tileUrl, {
+                baseLayer = L.tileLayer(tileUrl, {
                     tileSize,
                     minZoom: Number(tiles.minZoom ?? 0),
-                    maxZoom: 5,
-                    maxNativeZoom: Number(tiles.maxZoom ?? 4),
+                    maxZoom: tileMaxNativeZoom + 0.5,
+                    maxNativeZoom: tileMaxNativeZoom,
                     noWrap: true,
                     bounds: [[-tileSize, 0], [0, tileSize]],
                 });
-                this.baseLayer.addTo(this.map);
+                baseLayer.addTo(map);
                 return;
             }
 
-            this.baseLayer = L.imageOverlay(config.mapImageUrl, [[0, 0], [logicalSize, logicalSize]]);
-            this.baseLayer.addTo(this.map);
+            baseLayer = L.imageOverlay(config.mapImageUrl, [[0, 0], [logicalSize, logicalSize]]);
+            baseLayer.addTo(map);
         },
 
         isMobileViewport() {
@@ -444,7 +449,7 @@ window.leonidaMapApp = function (config) {
                     state.at = {
                         lat: clamp(parts[0], 0, logicalSize),
                         lng: clamp(parts[1], 0, logicalSize),
-                        zoom: parts.length >= 3 ? clamp(parts[2], 1, 5) : (this.tileMode === 'tiles' ? 3.5 : 0.75),
+                        zoom: parts.length >= 3 ? clamp(parts[2], 0.5, 4.5) : (tileMode === 'tiles' ? 3 : 0.75),
                     };
                 }
             }
@@ -513,7 +518,7 @@ window.leonidaMapApp = function (config) {
         },
 
         applyDeepLinkTarget(state) {
-            if (!state || !this.map) {
+            if (!state || !map) {
                 return;
             }
             if (state.markerId) {
@@ -523,13 +528,13 @@ window.leonidaMapApp = function (config) {
                         this.activeCategories = [...this.activeCategories, target.category];
                         this.renderMarkers();
                     }
-                    const defaultFocusZoom = this.tileMode === 'tiles' ? 3.5 : 1;
+                    const defaultFocusZoom = tileMode === 'tiles' ? 3 : 1;
                     this.selectMarker(target, { zoom: state.at?.zoom ?? defaultFocusZoom, animate: false });
                     return;
                 }
             }
             if (state.at) {
-                this.map.setView(this.toMapLatLng(state.at.lat, state.at.lng), state.at.zoom, { animate: false });
+                map.setView(toMapLatLng(state.at.lat, state.at.lng), state.at.zoom, { animate: false });
                 return;
             }
             if (state.regionSlug) {
@@ -556,10 +561,10 @@ window.leonidaMapApp = function (config) {
 
             if (marker) {
                 url.searchParams.set('marker', String(marker.id));
-                url.searchParams.set('at', `${Math.round(marker.lat)},${Math.round(marker.lng)},${Number(this.currentZoom || 3.5).toFixed(2)}`);
-            } else if (this.map) {
-                const pt = this.fromMapLatLng(this.map.getCenter());
-                url.searchParams.set('at', `${pt.lat},${pt.lng},${this.map.getZoom().toFixed(2)}`);
+                url.searchParams.set('at', `${Math.round(marker.lat)},${Math.round(marker.lng)},${Number(this.currentZoom || 3).toFixed(2)}`);
+            } else if (map) {
+                const pt = fromMapLatLng(map.getCenter());
+                url.searchParams.set('at', `${pt.lat},${pt.lng},${map.getZoom().toFixed(2)}`);
             }
 
             if (this.activeLayer !== defaultLayerId) {
@@ -582,8 +587,8 @@ window.leonidaMapApp = function (config) {
         },
 
         scheduleUrlSync() {
-            clearTimeout(this.urlSyncTimer);
-            this.urlSyncTimer = setTimeout(() => this.syncUrlNow(), 220);
+            clearTimeout(urlSyncTimer);
+            urlSyncTimer = setTimeout(() => this.syncUrlNow(), 220);
         },
 
         syncUrlNow() {
@@ -861,13 +866,13 @@ window.leonidaMapApp = function (config) {
                 this.drawerOpen = false;
             }
 
-            if (this.map) {
-                const minFocusZoom = this.tileMode === 'tiles' ? 3.5 : 0.75;
-                const targetZoom = options.zoom ?? Math.max(this.map.getZoom(), minFocusZoom);
+            if (map) {
+                const minFocusZoom = tileMode === 'tiles' ? 3 : 0.75;
+                const targetZoom = options.zoom ?? Math.max(map.getZoom(), minFocusZoom);
                 const animate = options.animate !== undefined ? options.animate : !prefersReducedMotion();
-                const latOffset = this.isMobileViewport() ? -55 : 0;
-                const target = this.toMapLatLng(clamp(marker.lat + latOffset, 0, logicalSize), marker.lng);
-                this.map.setView(target, targetZoom, { animate });
+                const latOffset = this.isMobileViewport() ? -45 : 0;
+                const target = toMapLatLng(clamp(marker.lat + latOffset, 0, logicalSize), marker.lng);
+                map.setView(target, targetZoom, { animate });
             }
 
             this.renderMarkers();
@@ -890,11 +895,11 @@ window.leonidaMapApp = function (config) {
 
             if (this.activeRegionSlug === '') {
                 this.selectedRegion = null;
-            } else if (this.map && Array.isArray(region.center)) {
+            } else if (map && Array.isArray(region.center)) {
                 const animate = options.animate !== undefined ? options.animate : !prefersReducedMotion();
-                const target = this.toMapLatLng(region.center[0], region.center[1]);
-                const zoom = this.tileMode === 'tiles' ? Number(region.zoom ?? 3.25) : 0.5;
-                this.map.setView(target, zoom, { animate });
+                const target = toMapLatLng(region.center[0], region.center[1]);
+                const zoom = tileMode === 'tiles' ? Number(region.zoom ?? 2.5) : 0.5;
+                map.setView(target, zoom, { animate });
             }
 
             if (this.isMobileViewport()) {
@@ -913,19 +918,19 @@ window.leonidaMapApp = function (config) {
         },
 
         zoomIn() {
-            if (this.map) {
-                this.map.zoomIn(0.5);
+            if (map) {
+                map.zoomIn(0.5);
             }
         },
 
         zoomOut() {
-            if (this.map) {
-                this.map.zoomOut(0.5);
+            if (map) {
+                map.zoomOut(0.5);
             }
         },
 
         resetView() {
-            if (!this.map) {
+            if (!map) {
                 return;
             }
             this.selectedMarker = null;
@@ -977,48 +982,48 @@ window.leonidaMapApp = function (config) {
         },
 
         renderGrid() {
-            if (!this.gridLayer) {
+            if (!gridLayer) {
                 return;
             }
-            this.gridLayer.clearLayers();
+            gridLayer.clearLayers();
             if (!this.showGrid) {
                 return;
             }
 
             for (let x = 200; x <= 1200; x += 200) {
-                L.polyline([this.toMapLatLng(0, x), this.toMapLatLng(logicalSize, x)], {
-                    color: 'rgba(15,23,42,0.28)',
+                L.polyline([toMapLatLng(0, x), toMapLatLng(logicalSize, x)], {
+                    color: 'rgba(255,255,255,0.32)',
                     weight: 1,
                     dashArray: '3 6',
                     interactive: false,
-                }).addTo(this.gridLayer);
+                }).addTo(gridLayer);
 
-                L.marker(this.toMapLatLng(45, x + 8), {
+                L.marker(toMapLatLng(75, x + 8), {
                     icon: createGridTickIcon(`X:${x}`),
                     interactive: false,
-                }).addTo(this.gridLayer);
+                }).addTo(gridLayer);
             }
 
             for (let y = 200; y <= 1200; y += 200) {
-                L.polyline([this.toMapLatLng(y, 0), this.toMapLatLng(y, logicalSize)], {
-                    color: 'rgba(15,23,42,0.28)',
+                L.polyline([toMapLatLng(y, 0), toMapLatLng(y, logicalSize)], {
+                    color: 'rgba(255,255,255,0.32)',
                     weight: 1,
                     dashArray: '3 6',
                     interactive: false,
-                }).addTo(this.gridLayer);
+                }).addTo(gridLayer);
 
-                L.marker(this.toMapLatLng(y + 10, 215), {
+                L.marker(toMapLatLng(y + 10, 250), {
                     icon: createGridTickIcon(`Y:${y}`),
                     interactive: false,
-                }).addTo(this.gridLayer);
+                }).addTo(gridLayer);
             }
         },
 
         renderZones() {
-            if (!this.zonesLayer) {
+            if (!zonesLayer) {
                 return;
             }
-            this.zonesLayer.clearLayers();
+            zonesLayer.clearLayers();
             if (!this.showZones && !this.showZoneLabels) {
                 return;
             }
@@ -1027,11 +1032,11 @@ window.leonidaMapApp = function (config) {
                 const isActive = this.activeRegionSlug === region.slug;
 
                 if (this.showZones && Array.isArray(region.polygon) && region.polygon.length >= 3) {
-                    const projectedPoly = region.polygon.map(([lat, lng]) => this.toMapLatLng(lat, lng));
+                    const projectedPoly = region.polygon.map(([lat, lng]) => toMapLatLng(lat, lng));
                     const poly = L.polygon(projectedPoly, {
-                        color: isActive ? '#f5b942' : 'rgba(15,23,42,0.45)',
+                        color: isActive ? '#f5b942' : 'rgba(255,255,255,0.55)',
                         weight: isActive ? 2 : 1.2,
-                        opacity: isActive ? 0.95 : 0.6,
+                        opacity: isActive ? 0.95 : 0.65,
                         fillColor: isActive ? '#f5b942' : '#ffffff',
                         fillOpacity: isActive ? 0.16 : 0.04,
                     });
@@ -1051,32 +1056,31 @@ window.leonidaMapApp = function (config) {
                     });
                     poly.on('mouseout', () => {
                         if (!isActive) {
-                            poly.setStyle({ opacity: 0.6, fillOpacity: 0.04 });
+                            poly.setStyle({ opacity: 0.65, fillOpacity: 0.04 });
                         }
                     });
                     poly.on('click', (ev) => {
                         L.DomEvent.stopPropagation(ev);
                         this.focusRegion(region, { toggle: true });
                     });
-                    poly.addTo(this.zonesLayer);
+                    poly.addTo(zonesLayer);
                 }
 
                 if ((this.showZoneLabels || isActive) && Array.isArray(region.center)) {
-                    L.marker(this.toMapLatLng(region.center[0], region.center[1]), {
+                    L.marker(toMapLatLng(region.center[0], region.center[1]), {
                         icon: createRegionLabelIcon(region.name, isActive),
                         interactive: false,
                         zIndexOffset: 20,
-                    }).addTo(this.zonesLayer);
+                    }).addTo(zonesLayer);
                 }
             }
         },
 
         renderMarkers() {
-            if (!this.markersLayer) {
+            if (!markersLayer) {
                 return;
             }
-            this.markersLayer.clearLayers();
-            this.leafletMarkers = {};
+            markersLayer.clearLayers();
 
             const selectedId = this.selectedMarker ? Number(this.selectedMarker.id) : null;
 
@@ -1084,7 +1088,7 @@ window.leonidaMapApp = function (config) {
                 const found = this.isFound(marker.id);
                 const isSelected = selectedId === Number(marker.id);
 
-                const pin = L.marker(this.toMapLatLng(marker.lat, marker.lng), {
+                const pin = L.marker(toMapLatLng(marker.lat, marker.lng), {
                     icon: createPinIcon(marker, found, isSelected),
                     title: marker.title,
                     zIndexOffset: isSelected ? 1000 : ((marker.priority || 0) * 100 + (found ? 0 : 150)),
@@ -1102,8 +1106,7 @@ window.leonidaMapApp = function (config) {
                     this.selectMarker(marker);
                 });
 
-                pin.addTo(this.markersLayer);
-                this.leafletMarkers[marker.id] = pin;
+                pin.addTo(markersLayer);
             }
         },
     };

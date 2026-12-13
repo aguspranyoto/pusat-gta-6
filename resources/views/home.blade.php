@@ -231,7 +231,7 @@
                         </span>
                     </div>
 
-                    <a href="{{ route('map.index') }}" class="group relative mt-4 block aspect-[4/3] overflow-hidden border border-[var(--ink)] bg-[#43f6d5]">
+                    <a href="{{ route('map.index') }}" class="group relative mt-4 block aspect-[4/3] overflow-hidden border border-[var(--ink)] bg-[#15b3cd]">
                         <img
                             src="{{ asset('images/leonida-map.webp') }}"
                             alt="Pratinjau Peta Interaktif Negara Bagian Leonida dengan pin lokasi dan batas wilayah"

@@ -464,7 +464,7 @@
 
 /* Leaflet & Leonida Interactive Atlas Map */
 .leaflet-container {
-    background: #43f6d5 !important;
+    background: #15b3cd !important;
     font-family: var(--sans) !important;
 }
 
@@ -475,16 +475,16 @@
 
 .leonida-layer--contrast .leaflet-tile-pane,
 .leonida-layer--contrast .leaflet-image-layer {
-    filter: saturate(1.18) contrast(1.16);
+    filter: saturate(1.16) contrast(1.14);
 }
 
 .leonida-layer--tactical .leaflet-container {
-    background: #0d3b38 !important;
+    background: #082e3a !important;
 }
 
 .leonida-layer--tactical .leaflet-tile-pane,
 .leonida-layer--tactical .leaflet-image-layer {
-    filter: brightness(0.62) contrast(1.2) saturate(0.84);
+    filter: brightness(0.62) contrast(1.18) saturate(0.86);
 }
 
 /* Scoped rounded pill/circle UI inside the interactive map canvas (matching reference atlas) */

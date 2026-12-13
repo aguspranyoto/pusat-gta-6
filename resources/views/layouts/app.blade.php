@@ -26,7 +26,7 @@
 
     <x-json-ld :schema="$jsonLd ?? null" />
 </head>
-<body class="{{ ($viewportLock ?? false) ? 'flex h-dvh flex-col overflow-hidden bg-[#43f6d5] text-[var(--ink)] antialiased' : 'min-h-screen bg-[var(--ground)] text-[var(--ink)] antialiased' }}">
+<body class="{{ ($viewportLock ?? false) ? 'flex h-dvh flex-col overflow-hidden bg-[#15b3cd] text-[var(--ink)] antialiased' : 'min-h-screen bg-[var(--ground)] text-[var(--ink)] antialiased' }}">
     @unless ($viewportLock ?? false)
         <div class="koval-raster" aria-hidden="true"></div>
     @endunless
