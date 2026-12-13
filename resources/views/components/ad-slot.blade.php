@@ -11,13 +11,11 @@
 @unless ($disallowed)
     <aside
         aria-label="{{ $label }}"
-        class="flex {{ $minHeight }} w-full flex-col items-center justify-center rounded-xl border border-dashed border-[var(--color-border-subtle)] bg-[var(--color-surface)]/50 px-4 py-4 text-center"
+        class="koval-sheet--dashed flex {{ $minHeight }} w-full flex-col items-center justify-center px-4 py-4 text-center"
     >
-        <span class="font-[family-name:var(--font-hud)] text-[11px] font-semibold tracking-wider text-[var(--color-ink-muted)] uppercase">
-            Ruang Iklan Responsif • Google AdSense
-        </span>
-        <p class="mt-1 text-xs text-[var(--color-ink-muted)]/80">
-            Area CLS-safe untuk monetisasi konten editorial &amp; komunitas PusatGTA6.id
+        <span class="koval-label">AD-SLOT // GOOGLE ADSENSE</span>
+        <p class="koval-mono mt-1 text-[11px] text-[var(--quiet)]">
+            Ruang iklan CLS-safe PusatGTA6.id
         </p>
     </aside>
 @endunless

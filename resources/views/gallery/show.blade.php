@@ -11,35 +11,35 @@
     ]" />
 
     @if ($fanArt->status !== \App\Enums\ModerationStatus::Approved)
-        <div class="mb-6 rounded-xl border border-amber-500/40 bg-amber-950/50 p-4 text-sm text-amber-200">
-            Status Karya: <strong>{{ $fanArt->status->label() }}</strong>. Hanya pengunggah dan moderator yang dapat melihat halaman ini sebelum disetujui.
+        <div class="koval-sheet--dashed mb-6 p-4 font-mono text-xs text-[var(--ink)]">
+            STATUS KARYA: <strong>{{ strtoupper($fanArt->status->label()) }}</strong> — Hanya pengunggah dan moderator yang dapat melihat halaman ini sebelum disetujui.
         </div>
     @endif
 
     <div class="grid gap-8 lg:grid-cols-12">
         <div class="lg:col-span-8">
-            <figure class="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-[#04050a]">
+            <figure class="koval-sheet bg-[var(--light)] p-2">
                 <img src="{{ $fanArt->imageUrl() }}" alt="{{ $fanArt->title }}" class="mx-auto max-h-[75vh] w-full object-contain">
             </figure>
         </div>
 
         <aside class="space-y-6 lg:col-span-4">
-            <div class="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-6">
-                <span class="rounded-md border border-cyan-500/30 bg-cyan-950/60 px-2.5 py-1 font-[family-name:var(--font-hud)] text-xs font-semibold text-cyan-200">
-                    {{ $fanArt->style_category->label() }}
+            <div class="koval-sheet--dashed p-6">
+                <span class="koval-tag koval-tag--solid">
+                    {{ strtoupper($fanArt->style_category->label()) }}
                 </span>
-                <h1 class="mt-3 text-2xl font-bold text-white">{{ $fanArt->title }}</h1>
+                <h1 class="mt-3 text-2xl font-bold tracking-tight text-[var(--ink)]">{{ $fanArt->title }}</h1>
 
                 @if ($fanArt->caption)
-                    <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-secondary)]">{{ $fanArt->caption }}</p>
+                    <p class="mt-3 text-sm leading-relaxed text-[var(--body)]">{{ $fanArt->caption }}</p>
                 @endif
 
-                <div class="mt-5 flex items-center gap-3 border-t border-[var(--color-border-subtle)] pt-4">
-                    <a href="{{ route('profile.show', $fanArt->user->username) }}" class="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-brand)]/30 font-[family-name:var(--font-hud)] text-xs font-bold text-[var(--color-brand-light)]">
+                <div class="mt-5 flex items-center gap-3 border-t border-[var(--hairline)] pt-4">
+                    <a href="{{ route('profile.show', $fanArt->user->username) }}" class="flex h-10 w-10 items-center justify-center border border-[var(--ink)] bg-[var(--ink)] font-mono text-xs font-bold text-[var(--ground)]">
                         {{ $fanArt->user->initials() }}
                     </a>
                     <div>
-                        <a href="{{ route('profile.show', $fanArt->user->username) }}" class="text-sm font-semibold text-white hover:text-[var(--color-cyan)]">{{ $fanArt->user->name }}</a>
+                        <a href="{{ route('profile.show', $fanArt->user->username) }}" class="koval-link text-sm font-semibold text-[var(--ink)]">{{ $fanArt->user->name }}</a>
                         <div class="mt-0.5"><x-badge-rank :points="$fanArt->user->reputation_points" /></div>
                     </div>
                 </div>
@@ -83,17 +83,16 @@
                                 type="button"
                                 @click="toggle"
                                 :disabled="busy"
-                                :class="liked ? 'bg-[var(--color-vice)] text-white' : 'border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] text-white hover:border-[var(--color-vice)]'"
-                                class="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition"
+                                :class="liked ? 'cut-button w-full' : 'cut-button cut-button--ghost w-full'"
                             >
                                 <span x-text="liked ? 'Disukai' : 'Apresiasi Karya'">Apresiasi Karya</span>
-                                <span class="font-[family-name:var(--font-hud)] tabular-nums" x-text="count">{{ $fanArt->likes_count }}</span>
+                                <span class="tabular-nums" x-text="'(' + count + ')'">({{ $fanArt->likes_count }})</span>
                             </button>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-4 text-sm font-semibold text-white hover:border-[var(--color-vice)]">
+                        <a href="{{ route('login') }}" class="cut-button cut-button--ghost w-full">
                             <span>Apresiasi Karya</span>
-                            <span class="font-[family-name:var(--font-hud)] tabular-nums">{{ $fanArt->likes_count }}</span>
+                            <span class="tabular-nums">({{ $fanArt->likes_count }})</span>
                         </a>
                     @endauth
                 </div>
@@ -103,9 +102,10 @@
                         href="{{ $fanArt->social_link }}"
                         target="_blank"
                         rel="ugc nofollow noopener noreferrer"
-                        class="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl border border-cyan-500/40 bg-cyan-950/30 px-4 text-sm font-semibold text-cyan-200 hover:bg-cyan-950/60"
+                        class="cut-button mt-3 w-full"
                     >
-                        Kunjungi Portofolio Kreator &nearr;
+                        <span>Kunjungi portofolio kreator</span>
+                        <span aria-hidden="true">&#8599;</span>
                     </a>
                 @endif
             </div>
@@ -113,15 +113,19 @@
     </div>
 
     @if ($related->isNotEmpty())
-        <section class="mt-12">
-            <h2 class="text-xl font-bold text-white">Karya Pilihan Lainnya</h2>
+        <section class="mt-12 border-t border-[var(--border)] pt-8">
+            <p class="koval-label">Galeri Terkait</p>
+            <h2 class="mt-1 text-xl font-bold text-[var(--ink)]">Karya Pilihan Lainnya</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($related as $item)
-                    <a href="{{ route('gallery.show', $item) }}" class="overflow-hidden rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
-                        <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy" class="aspect-[4/3] w-full object-cover">
-                        <div class="p-3.5">
-                            <h3 class="truncate text-sm font-semibold text-white">{{ $item->title }}</h3>
-                            <p class="mt-0.5 text-xs text-[var(--color-ink-muted)]">{{ $item->user->name }}</p>
+                    <a href="{{ route('gallery.show', $item) }}" class="koval-sheet group block overflow-hidden">
+                        <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy" class="aspect-[4/3] w-full border-b border-[var(--hairline)] object-cover grayscale">
+                        <div class="flex items-start justify-between gap-2 p-3.5">
+                            <div class="min-w-0">
+                                <h3 class="truncate text-sm font-semibold text-[var(--ink)]"><span class="koval-link">{{ $item->title }}</span></h3>
+                                <p class="mt-0.5 font-mono text-[11px] text-[var(--quiet)]">{{ $item->user->name }}</p>
+                            </div>
+                            <span class="shrink-0 font-mono text-xs text-[var(--ink)]" aria-hidden="true">&#8599;</span>
                         </div>
                     </a>
                 @endforeach

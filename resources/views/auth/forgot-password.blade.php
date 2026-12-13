@@ -1,15 +1,16 @@
 <x-guest-layout title="Lupa Kata Sandi">
-    <h1 class="text-xl font-bold text-[var(--color-ink)]">Atur Ulang Kata Sandi</h1>
-    <p class="mt-1 text-sm text-[var(--color-ink-muted)]">
+    <p class="koval-label">/forgot-password</p>
+    <h1 class="mt-1 text-xl font-bold tracking-tight text-[var(--ink)]">Atur Ulang Kata Sandi</h1>
+    <p class="mt-1 text-sm text-[var(--body)]">
         Masukkan alamat email terdaftar Anda. Kami akan mengirimkan tautan pemulihan kata sandi.
     </p>
 
-    <x-auth-session-status class="mt-4 text-sm text-emerald-300" :status="session('status')" />
+    <x-auth-session-status class="mt-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('password.email') }}" class="mt-5 space-y-4">
         @csrf
         <div>
-            <label for="email" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Alamat Email</label>
+            <label for="email" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Alamat Email</label>
             <input
                 id="email"
                 type="email"
@@ -17,15 +18,16 @@
                 value="{{ old('email') }}"
                 required
                 autofocus
-                class="mt-1.5 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3.5 text-sm text-[var(--color-ink)] focus:border-[var(--color-cyan)] focus:outline-none"
+                class="koval-input mt-1.5"
             >
             @error('email')
-                <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
+                <p class="mt-1.5 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p>
             @enderror
         </div>
 
-        <button type="submit" class="flex min-h-11 w-full items-center justify-center rounded-lg bg-[var(--color-vice)] px-4 text-sm font-semibold text-white hover:bg-[var(--color-vice-light)]">
-            Kirim Tautan Reset Sandi
+        <button type="submit" class="cut-button w-full">
+            <span>Kirim Tautan Reset Sandi</span>
+            <span aria-hidden="true">&#8599;</span>
         </button>
     </form>
 </x-guest-layout>

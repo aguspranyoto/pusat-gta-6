@@ -21,7 +21,13 @@
                     const map = window.L.map(this.$refs.pickerMap, { crs: window.L.CRS.Simple, minZoom: -2, maxZoom: 1, attributionControl: false });
                     window.L.imageOverlay(@js(asset('images/leonida-map.webp')), bounds).addTo(map);
                     map.fitBounds(bounds);
-                    const pin = window.L.marker([this.lat, this.lng]).addTo(map);
+                    const pinIcon = window.L.divIcon({
+                        className: 'leonida-pin-wrap',
+                        html: '<div style=&quot;width:24px;height:24px;background:#111110;color:#ffffff;border:2px solid #ffffff;box-shadow:2px 2px 0 #111110;display:flex;align-items:center;justify-content:center;font-family:IBM Plex Mono,monospace;font-size:10px;font-weight:700;&quot;>+</div>',
+                        iconSize: [24, 24],
+                        iconAnchor: [12, 12]
+                    });
+                    const pin = window.L.marker([this.lat, this.lng], { icon: pinIcon }).addTo(map);
                     map.on('click', (e) => {
                         this.lat = Math.max(0, Math.min(1400, Number(e.latlng.lat.toFixed(2))));
                         this.lng = Math.max(0, Math.min(2000, Number(e.latlng.lng.toFixed(2))));
@@ -31,66 +37,66 @@
                 waitL();
             }
         }"
-        class="mx-auto max-w-4xl space-y-5 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-6"
+        class="koval-sheet mx-auto max-w-4xl space-y-5 p-6"
     >
         @csrf
         @if ($marker) @method('PUT') @endif
 
         <div>
-            <p class="mb-2 text-xs font-semibold text-[var(--color-cyan)]">Klik pada peta Leonida untuk memilih koordinat Y (Lat) &amp; X (Lng) secara visual:</p>
-            <div x-ref="pickerMap" class="h-72 w-full overflow-hidden rounded-xl border border-[var(--color-border-subtle)] bg-[#071120]"></div>
+            <p class="koval-label mb-2">Klik pada peta Leonida untuk memilih koordinat Y (Lat) &amp; X (Lng) secara visual:</p>
+            <div x-ref="pickerMap" class="h-72 w-full overflow-hidden border border-[var(--border)] bg-[var(--light)]"></div>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-3">
             <div>
-                <label for="category" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Kategori Pin</label>
-                <select id="category" name="category" required class="mt-1 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
+                <label for="category" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Kategori Pin</label>
+                <select id="category" name="category" required class="koval-input mt-1">
                     @foreach ($categories as $cat)
                         <option value="{{ $cat->value }}" @selected(old('category', $marker?->category?->value) === $cat->value)>{{ $cat->label() }}</option>
                     @endforeach
                 </select>
             </div>
             <div>
-                <label for="lat_coord" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Koordinat Y (0–1400)</label>
-                <input id="lat_coord" type="number" step="0.01" name="lat_coord" x-model="lat" required class="mt-1 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
+                <label for="lat_coord" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Koordinat Y (0–1400)</label>
+                <input id="lat_coord" type="number" step="0.01" name="lat_coord" x-model="lat" required class="koval-input mt-1 font-mono">
             </div>
             <div>
-                <label for="lng_coord" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Koordinat X (0–2000)</label>
-                <input id="lng_coord" type="number" step="0.01" name="lng_coord" x-model="lng" required class="mt-1 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
+                <label for="lng_coord" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Koordinat X (0–2000)</label>
+                <input id="lng_coord" type="number" step="0.01" name="lng_coord" x-model="lng" required class="koval-input mt-1 font-mono">
             </div>
         </div>
 
         <div>
-            <label for="title" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Nama Lokasi</label>
-            <input id="title" type="text" name="title" value="{{ old('title', $marker?->title) }}" required class="mt-1 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
-            @error('title') <p class="mt-1 text-xs text-rose-400">{{ $message }}</p> @enderror
+            <label for="title" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Nama Lokasi</label>
+            <input id="title" type="text" name="title" value="{{ old('title', $marker?->title) }}" required class="koval-input mt-1">
+            @error('title') <p class="mt-1 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p> @enderror
         </div>
 
         <div>
-            <label for="description" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Deskripsi Popup</label>
-            <textarea id="description" name="description" rows="3" required class="mt-1 block w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] p-3 text-sm text-white">{{ old('description', $marker?->description) }}</textarea>
-            @error('description') <p class="mt-1 text-xs text-rose-400">{{ $message }}</p> @enderror
+            <label for="description" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Deskripsi Popup</label>
+            <textarea id="description" name="description" rows="3" required class="koval-input mt-1">{{ old('description', $marker?->description) }}</textarea>
+            @error('description') <p class="mt-1 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p> @enderror
         </div>
 
         <div class="grid gap-4 sm:grid-cols-3">
             <div>
-                <label for="region" class="block text-xs text-[var(--color-ink-muted)]">Wilayah (mis. Vice Beach)</label>
-                <input id="region" type="text" name="region" value="{{ old('region', $meta['region'] ?? '') }}" class="mt-1 block min-h-10 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
+                <label for="region" class="block font-mono text-[11px] text-[var(--quiet)] uppercase">Wilayah (mis. Vice Beach)</label>
+                <input id="region" type="text" name="region" value="{{ old('region', $meta['region'] ?? '') }}" class="koval-input mt-1 !min-h-10">
             </div>
             <div>
-                <label for="reward" class="block text-xs text-[var(--color-ink-muted)]">Hadiah / Item (opsional)</label>
-                <input id="reward" type="text" name="reward" value="{{ old('reward', $meta['reward'] ?? '') }}" class="mt-1 block min-h-10 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
+                <label for="reward" class="block font-mono text-[11px] text-[var(--quiet)] uppercase">Hadiah / Item (opsional)</label>
+                <input id="reward" type="text" name="reward" value="{{ old('reward', $meta['reward'] ?? '') }}" class="koval-input mt-1 !min-h-10">
             </div>
             <div>
-                <label for="unlock_requirement" class="block text-xs text-[var(--color-ink-muted)]">Syarat Buka (opsional)</label>
-                <input id="unlock_requirement" type="text" name="unlock_requirement" value="{{ old('unlock_requirement', $meta['unlock_requirement'] ?? '') }}" class="mt-1 block min-h-10 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
+                <label for="unlock_requirement" class="block font-mono text-[11px] text-[var(--quiet)] uppercase">Syarat Buka (opsional)</label>
+                <input id="unlock_requirement" type="text" name="unlock_requirement" value="{{ old('unlock_requirement', $meta['unlock_requirement'] ?? '') }}" class="koval-input mt-1 !min-h-10">
             </div>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
             <div>
-                <label for="related_article_section" class="block text-xs text-[var(--color-ink-muted)]">Seksi Artikel Panduan Terkait (opsional)</label>
-                <select id="related_article_section" name="related_article_section" class="mt-1 block min-h-10 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
+                <label for="related_article_section" class="block font-mono text-[11px] text-[var(--quiet)] uppercase">Seksi Artikel Panduan Terkait (opsional)</label>
+                <select id="related_article_section" name="related_article_section" class="koval-input mt-1 !min-h-10">
                     <option value="">-- Tidak Ada --</option>
                     @foreach (['berita', 'lore', 'guides', 'cheats'] as $sec)
                         <option value="{{ $sec }}" @selected(old('related_article_section', $meta['related_article_section'] ?? '') === $sec)>{{ $sec }}</option>
@@ -98,20 +104,20 @@
                 </select>
             </div>
             <div>
-                <label for="related_article_slug" class="block text-xs text-[var(--color-ink-muted)]">Slug Artikel Terkait (opsional)</label>
-                <input id="related_article_slug" type="text" name="related_article_slug" value="{{ old('related_article_slug', $meta['related_article_slug'] ?? '') }}" class="mt-1 block min-h-10 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white">
-                @error('related_article_slug') <p class="mt-1 text-xs text-rose-400">{{ $message }}</p> @enderror
+                <label for="related_article_slug" class="block font-mono text-[11px] text-[var(--quiet)] uppercase">Slug Artikel Terkait (opsional)</label>
+                <input id="related_article_slug" type="text" name="related_article_slug" value="{{ old('related_article_slug', $meta['related_article_slug'] ?? '') }}" class="koval-input mt-1 !min-h-10">
+                @error('related_article_slug') <p class="mt-1 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p> @enderror
             </div>
         </div>
 
-        <label class="inline-flex items-center gap-2 text-sm text-white">
-            <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $marker?->is_active ?? true)) class="h-4 w-4 rounded">
+        <label class="inline-flex items-center gap-2 font-mono text-xs text-[var(--ink)]">
+            <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $marker?->is_active ?? true)) class="h-4 w-4 border border-[var(--ink)] accent-[#111110]">
             <span>Tampilkan pin pada peta publik</span>
         </label>
 
         <div class="flex justify-end gap-3 pt-2">
-            <a href="{{ route('admin.map-markers.index') }}" class="inline-flex min-h-10 items-center rounded-lg border border-[var(--color-border-subtle)] px-4 text-sm text-[var(--color-ink-muted)]">Batal</a>
-            <button type="submit" class="inline-flex min-h-10 items-center rounded-lg bg-[var(--color-vice)] px-6 text-sm font-semibold text-white">Simpan Pin</button>
+            <a href="{{ route('admin.map-markers.index') }}" class="cut-button cut-button--ghost !min-h-10 !text-xs">Batal</a>
+            <button type="submit" class="cut-button !min-h-10 !text-xs">Simpan Pin &#8599;</button>
         </div>
     </form>
 </x-admin-layout>

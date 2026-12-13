@@ -28,13 +28,26 @@ enum MapMarkerCategory: string
     public function color(): string
     {
         return match ($this) {
-            self::MisiRahasia => '#ff2e93',
-            self::Toko => '#22d3ee',
-            self::Senjata => '#f97316',
-            self::KendaraanLangka => '#facc15',
-            self::EasterEgg => '#a855f7',
-            self::Collectible => '#10b981',
-            self::LokasiPenting => '#38bdf8',
+            self::MisiRahasia => '#111110',
+            self::Toko => '#3a3a38',
+            self::Senjata => '#1f1f1d',
+            self::KendaraanLangka => '#4f4f4b',
+            self::EasterEgg => '#2b2b28',
+            self::Collectible => '#656561',
+            self::LokasiPenting => '#000000',
+        };
+    }
+
+    public function code(): string
+    {
+        return match ($this) {
+            self::MisiRahasia => 'MS',
+            self::Toko => 'TK',
+            self::Senjata => 'SJ',
+            self::KendaraanLangka => 'KD',
+            self::EasterEgg => 'EE',
+            self::Collectible => 'CL',
+            self::LokasiPenting => 'LP',
         };
     }
 }

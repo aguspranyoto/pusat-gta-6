@@ -6,31 +6,39 @@
 >
     <x-breadcrumb :items="[['label' => 'Galeri Fan Art']]" />
 
-    <div class="flex flex-col gap-4 border-b border-[var(--color-border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1 class="text-3xl font-bold text-white">Galeri Fan Art &amp; Virtual Photography</h1>
-            <p class="mt-2 max-w-2xl text-sm text-[var(--color-ink-muted)]">Pameran darkroom karya visual kreator komunitas Leonida Indonesia. Semua unggahan otomatis dioptimalkan ke WebP.</p>
+            <p class="koval-label">/galeri</p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--ink)]">Galeri Fan Art &amp; Virtual Photography</h1>
+            <p class="mt-2 max-w-2xl text-sm text-[var(--body)]">Pameran karya visual kreator komunitas Leonida Indonesia. Semua unggahan otomatis dioptimalkan ke WebP.</p>
         </div>
-        <a href="{{ route('gallery.create') }}" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-[var(--color-vice)] px-5 text-sm font-semibold text-white hover:bg-[var(--color-vice-light)]">
-            + Unggah Karya (+15 pts)
+        <a href="{{ route('gallery.create') }}" class="cut-button shrink-0">
+            <span>Unggah karya (+15 pts)</span>
+            <span aria-hidden="true">&#8599;</span>
         </a>
     </div>
 
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2">
-            <a href="{{ route('gallery.index', ['urut' => $sort]) }}" class="inline-flex min-h-10 items-center rounded-lg border px-3.5 text-xs font-semibold {{ $activeStyle === null ? 'border-[var(--color-cyan)] bg-cyan-950/60 text-cyan-200' : 'border-[var(--color-border-subtle)] bg-[var(--color-surface)] text-[var(--color-ink-secondary)]' }}">
+            <a
+                href="{{ route('gallery.index', ['urut' => $sort]) }}"
+                class="inline-flex min-h-10 items-center border px-3.5 font-mono text-xs font-medium transition-colors {{ $activeStyle === null ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]' : 'border-[var(--border)] bg-[var(--ground)] text-[var(--ink)] hover:bg-[var(--light)]' }}"
+            >
                 Semua Gaya
             </a>
             @foreach ($styles as $style)
-                <a href="{{ route('gallery.index', ['gaya' => $style->value, 'urut' => $sort]) }}" class="inline-flex min-h-10 items-center rounded-lg border px-3.5 text-xs font-semibold {{ $activeStyle === $style ? 'border-[var(--color-cyan)] bg-cyan-950/60 text-cyan-200' : 'border-[var(--color-border-subtle)] bg-[var(--color-surface)] text-[var(--color-ink-secondary)]' }}">
+                <a
+                    href="{{ route('gallery.index', ['gaya' => $style->value, 'urut' => $sort]) }}"
+                    class="inline-flex min-h-10 items-center border px-3.5 font-mono text-xs font-medium transition-colors {{ $activeStyle === $style ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]' : 'border-[var(--border)] bg-[var(--ground)] text-[var(--ink)] hover:bg-[var(--light)]' }}"
+                >
                     {{ $style->label() }}
                 </a>
             @endforeach
         </div>
 
         <div class="flex gap-2">
-            <a href="{{ route('gallery.index', ['gaya' => $activeStyle?->value, 'urut' => 'terbaru']) }}" class="rounded-lg px-3 py-2 text-xs font-semibold {{ $sort === 'terbaru' ? 'bg-[var(--color-surface-elevated)] text-[var(--color-cyan)]' : 'text-[var(--color-ink-muted)]' }}">Terbaru</a>
-            <a href="{{ route('gallery.index', ['gaya' => $activeStyle?->value, 'urut' => 'populer']) }}" class="rounded-lg px-3 py-2 text-xs font-semibold {{ $sort === 'populer' ? 'bg-[var(--color-surface-elevated)] text-[var(--color-cyan)]' : 'text-[var(--color-ink-muted)]' }}">Terpopuler</a>
+            <a href="{{ route('gallery.index', ['gaya' => $activeStyle?->value, 'urut' => 'terbaru']) }}" class="border px-3 py-2 font-mono text-xs {{ $sort === 'terbaru' ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]' : 'border-[var(--hairline)] text-[var(--quiet)] hover:text-[var(--ink)]' }}">Terbaru</a>
+            <a href="{{ route('gallery.index', ['gaya' => $activeStyle?->value, 'urut' => 'populer']) }}" class="border px-3 py-2 font-mono text-xs {{ $sort === 'populer' ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]' : 'border-[var(--hairline)] text-[var(--quiet)] hover:text-[var(--ink)]' }}">Terpopuler</a>
         </div>
     </div>
 
@@ -45,25 +53,30 @@
         @else
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($fanArts as $art)
-                    <article class="group relative overflow-hidden rounded-xl border border-[var(--color-border-subtle)] bg-[#05060c]">
-                        <a href="{{ route('gallery.show', $art) }}" class="block aspect-[4/3] overflow-hidden">
+                    <article class="koval-sheet group flex flex-col">
+                        <a href="{{ route('gallery.show', $art) }}" class="relative block aspect-[4/3] overflow-hidden border-b border-[var(--hairline)] bg-[var(--light)]">
                             <img
                                 src="{{ $art->imageUrl() }}"
                                 alt="{{ $art->title }}"
                                 loading="lazy"
                                 width="640"
                                 height="480"
-                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                class="h-full w-full object-cover grayscale transition duration-300 group-hover:scale-[1.03]"
                             >
+                            <span class="koval-tag absolute left-3 top-3">
+                                {{ $art->style_category->label() }}
+                            </span>
                         </a>
-                        <div class="p-4">
-                            <span class="font-[family-name:var(--font-hud)] text-[11px] font-semibold text-[var(--color-cyan)]">{{ $art->style_category->label() }}</span>
-                            <h2 class="mt-1 truncate text-base font-bold text-white">
-                                <a href="{{ route('gallery.show', $art) }}" class="hover:text-[var(--color-cyan)]">{{ $art->title }}</a>
-                            </h2>
-                            <div class="mt-2 flex items-center justify-between text-xs text-[var(--color-ink-muted)]">
-                                <a href="{{ route('profile.show', $art->user->username) }}" class="hover:text-white">{{ $art->user->name }}</a>
-                                <span class="font-[family-name:var(--font-hud)] font-semibold text-rose-300 tabular-nums">{{ $art->likes_count }} suka</span>
+                        <div class="flex flex-1 flex-col p-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <h2 class="text-base font-bold leading-snug text-[var(--ink)]">
+                                    <a href="{{ route('gallery.show', $art) }}" class="koval-link">{{ $art->title }}</a>
+                                </h2>
+                                <a href="{{ route('gallery.show', $art) }}" class="shrink-0 font-mono text-sm text-[var(--ink)]" aria-label="Buka {{ $art->title }}">&#8599;</a>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between border-t border-[var(--hairline)] pt-3 mt-3 font-mono text-xs text-[var(--quiet)]">
+                                <a href="{{ route('profile.show', $art->user->username) }}" class="koval-link text-[var(--ink)]">{{ $art->user->name }}</a>
+                                <span class="font-semibold text-[var(--ink)] tabular-nums">{{ $art->likes_count }} suka</span>
                             </div>
                         </div>
                     </article>

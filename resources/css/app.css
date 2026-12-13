@@ -5,60 +5,74 @@
 @source "../views/**/*.blade.php";
 @source "../js/**/*.js";
 
+@property --draw {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
 @theme {
-    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-    --font-hud: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
 
-    --color-canvas: #090a14;
-    --color-surface: #121424;
-    --color-surface-elevated: #1a1d33;
-    --color-border-subtle: #262a47;
-    --color-border-strong: #5b3ce8;
-
-    --color-ink: #f1f5f9;
-    --color-ink-secondary: #cbd5e1;
-    --color-ink-muted: #94a3b8;
-
-    --color-vice: #f43f5e;
-    --color-vice-light: #fb7185;
-    --color-brand: #7c3aed;
-    --color-brand-light: #a78bfa;
-    --color-cyan: #22d3ee;
-    --color-amber: #fbbf24;
-    --color-emerald: #10b981;
-    --color-danger: #ef4444;
+:root {
+    --draw: 0%;
+    --ink: #111110;
+    --ground: #ffffff;
+    --body: #3a3a38;
+    --quiet: #656561;
+    --hairline: rgba(17, 17, 16, 0.15);
+    --border: rgba(17, 17, 16, 0.35);
+    --ink-soft: rgba(17, 17, 16, 0.55);
+    --light: #f4f4f2;
+    --hairline-inverse: rgba(244, 244, 242, 0.22);
+    --quiet-inverse: rgba(244, 244, 242, 0.62);
+    --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    --margin: clamp(1.25rem, 4vw, 3rem);
 }
 
 @layer base {
+    *, *::before, *::after {
+        border-radius: 0 !important;
+        box-sizing: border-box;
+    }
+
     html {
-        background-color: var(--color-canvas);
-        color: var(--color-ink);
-        color-scheme: dark;
+        background-color: var(--ground);
+        color: var(--ink);
+        color-scheme: light;
         scroll-behavior: smooth;
     }
 
     body {
-        font-family: var(--font-sans);
-        background-color: var(--color-canvas);
-        color: var(--color-ink);
+        font-family: var(--sans);
+        background-color: var(--ground);
+        color: var(--ink);
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
     }
 
     h1, h2, h3, h4 {
-        font-family: var(--font-display);
-        letter-spacing: -0.02em;
+        font-family: var(--sans);
+        letter-spacing: -0.025em;
+        color: var(--ink);
     }
 
     a, button, [role="button"], select, summary {
         cursor: pointer;
     }
 
+    ::selection {
+        background-color: var(--ink);
+        color: var(--ground);
+    }
+
     :focus-visible {
-        outline: 2px solid var(--color-cyan);
-        outline-offset: 2px;
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -71,30 +85,241 @@
     }
 }
 
-/* Utilitas Prose Dark Mode untuk Artikel Editorial, Panduan Mod, & Balasan Forum */
+/* Signature agusp.com dot-grid backdrop */
+.koval-raster {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(17, 17, 16, 0.11) 1px, transparent 0);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.45));
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.45));
+}
+
+.site-container {
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: var(--margin);
+    margin-inline: auto;
+}
+
+/* Typography utilities */
+.koval-mono {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.koval-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--quiet);
+}
+
+/* Signature underlined URL title & link with animated draw on hover */
+.koval-link {
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-image:
+        linear-gradient(to bottom, transparent calc(100% - 1px), var(--ink) calc(100% - 1px), var(--ink) 100%),
+        linear-gradient(to bottom, transparent calc(100% - 1px), var(--border) calc(100% - 1px), var(--border) 100%);
+    background-repeat: no-repeat;
+    background-size: var(--draw) 100%, 100% 100%;
+    transition: --draw 0.35s cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.koval-link:hover,
+.koval-link:focus-visible,
+.group:hover .koval-link {
+    --draw: 100%;
+}
+
+.koval-link-inverse {
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-image:
+        linear-gradient(transparent calc(100% - 1px), #ffffff calc(100% - 1px) 100%),
+        linear-gradient(transparent calc(100% - 1px), rgba(255, 255, 255, 0.35) calc(100% - 1px) 100%);
+    background-repeat: no-repeat;
+    background-size: var(--draw) 100%, 100% 100%;
+    transition: --draw 0.35s cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.koval-link-inverse:hover,
+.koval-link-inverse:focus-visible,
+.group:hover .koval-link-inverse {
+    --draw: 100%;
+}
+
+/* Signature chamfered cut-corner CTA button (agusp "Read engineering notes ↗") */
+.cut-button {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.85rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.35rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    background: var(--ink);
+    color: var(--ground);
+    border: 1px solid var(--ink);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.cut-button:hover {
+    background: var(--body);
+    color: var(--ground);
+}
+
+.cut-button:active {
+    transform: translateY(1px);
+}
+
+.cut-button--ghost {
+    background: var(--ground);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    clip-path: none;
+}
+
+.cut-button--ghost:hover {
+    background: var(--light);
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.cut-button--inverse {
+    background: var(--ground);
+    color: var(--ink);
+    border-color: var(--ground);
+}
+
+.cut-button--inverse:hover {
+    background: var(--light);
+    color: var(--ink);
+}
+
+/* Card & Sheet Surfaces (zero radius, solid / dashed / tinted) */
+.koval-sheet {
+    position: relative;
+    background: var(--ground);
+    border: 1px solid var(--border);
+}
+
+.koval-sheet--dashed {
+    position: relative;
+    background: var(--ground);
+    border: 1px dashed var(--border);
+}
+
+.koval-sheet--tinted {
+    position: relative;
+    background: var(--light);
+    border: 1px solid var(--hairline);
+}
+
+/* Inverse Pure Black Section / Footer */
+.koval-inverse {
+    --ink: #ffffff;
+    --ground: #111110;
+    --body: rgba(244, 244, 242, 0.78);
+    --quiet: rgba(244, 244, 242, 0.62);
+    --border: rgba(255, 255, 255, 0.34);
+    --hairline: rgba(244, 244, 242, 0.2);
+    --light: #1c1c1a;
+    background-color: #111110;
+    color: #ffffff;
+}
+
+.koval-inverse h1,
+.koval-inverse h2,
+.koval-inverse h3,
+.koval-inverse h4 {
+    color: #ffffff;
+}
+
+/* Reusable square B&W form controls */
+.koval-input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--border);
+    background-color: var(--ground);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    transition: border-color 0.15s;
+}
+
+.koval-input:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.koval-input::placeholder {
+    color: var(--quiet);
+}
+
+/* Tags / Badges strictly monochrome */
+.koval-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--hairline);
+    background: var(--light);
+    padding: 0.18rem 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+}
+
+.koval-tag--solid {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--ground);
+}
+
+.koval-tag--dashed {
+    border: 1px dashed var(--border);
+    background: var(--ground);
+    color: var(--body);
+}
+
+/* Editorial Prose (Monochrome B&W) */
 .prose-leonida {
-    color: var(--color-ink-secondary);
+    color: var(--body);
     font-size: 1rem;
     line-height: 1.75;
     max-width: 72ch;
 }
 
 .prose-leonida h2 {
-    color: var(--color-ink);
-    font-family: var(--font-display);
+    color: var(--ink);
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.25;
-    margin-top: 2rem;
+    margin-top: 2.25rem;
     margin-bottom: 0.75rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--color-border-subtle);
+    border-bottom: 1px solid var(--hairline);
     scroll-margin-top: 5.5rem;
 }
 
 .prose-leonida h3 {
-    color: var(--color-ink);
-    font-family: var(--font-display);
+    color: var(--ink);
     font-size: 1.2rem;
     font-weight: 600;
     line-height: 1.35;
@@ -114,7 +339,7 @@
 }
 
 .prose-leonida ul {
-    list-style-type: disc;
+    list-style-type: square;
 }
 
 .prose-leonida ol {
@@ -126,43 +351,44 @@
 }
 
 .prose-leonida strong {
-    color: var(--color-ink);
+    color: var(--ink);
     font-weight: 600;
 }
 
 .prose-leonida a {
-    color: var(--color-cyan);
+    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
 }
 
 .prose-leonida a:hover {
-    color: var(--color-vice-light);
+    background-color: var(--ink);
+    color: var(--ground);
+    text-decoration: none;
 }
 
 .prose-leonida blockquote {
-    border-left: 3px solid var(--color-vice);
-    background-color: rgba(244, 63, 94, 0.07);
+    border-left: 3px solid var(--ink);
+    background-color: var(--light);
     padding: 0.85rem 1.15rem;
     margin: 1.25rem 0;
-    border-radius: 0 0.5rem 0.5rem 0;
-    color: var(--color-ink);
+    color: var(--ink);
 }
 
 .prose-leonida code {
-    font-family: var(--font-mono);
-    font-size: 0.875em;
-    background-color: var(--color-surface-elevated);
-    border: 1px solid var(--color-border-subtle);
-    padding: 0.15rem 0.4rem;
-    border-radius: 0.375rem;
-    color: var(--color-cyan);
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background-color: var(--light);
+    border: 1px solid var(--hairline);
+    padding: 0.1rem 0.35rem;
+    color: var(--ink);
 }
 
 .prose-leonida pre {
-    background-color: #070811;
-    border: 1px solid var(--color-border-subtle);
-    border-radius: 0.75rem;
+    background-color: var(--ink);
+    color: var(--ground);
+    border: 1px solid var(--ink);
     padding: 1rem 1.25rem;
     overflow-x: auto;
     margin: 1.25rem 0;
@@ -172,7 +398,7 @@
     background: transparent;
     border: 0;
     padding: 0;
-    color: var(--color-ink);
+    color: var(--ground);
 }
 
 .prose-leonida table {
@@ -180,60 +406,61 @@
     border-collapse: collapse;
     margin: 1.5rem 0;
     font-size: 0.9375rem;
-    overflow: hidden;
-    border-radius: 0.75rem;
-    border: 1px solid var(--color-border-subtle);
+    border: 1px solid var(--border);
 }
 
 .prose-leonida thead {
-    background-color: var(--color-surface-elevated);
+    background-color: var(--light);
 }
 
 .prose-leonida th {
     text-align: left;
     padding: 0.75rem 1rem;
-    color: var(--color-ink);
-    font-weight: 600;
-    border-bottom: 1px solid var(--color-border-subtle);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
 }
 
 .prose-leonida td {
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid rgba(38, 42, 71, 0.6);
+    border-bottom: 1px solid var(--hairline);
 }
 
 .prose-leonida img {
-    border-radius: 0.75rem;
-    border: 1px solid var(--color-border-subtle);
+    border: 1px solid var(--border);
     margin: 1.5rem 0;
     max-width: 100%;
     height: auto;
 }
 
-/* Custom Dark Leaflet overrides */
+/* Monochrome Leaflet overrides */
 .leaflet-container {
-    background: #071120 !important;
-    font-family: var(--font-sans) !important;
+    background: #f4f4f2 !important;
+    font-family: var(--sans) !important;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-    background: #121424 !important;
-    color: #f1f5f9 !important;
-    border: 1px solid #262a47;
+    background: #ffffff !important;
+    color: #111110 !important;
+    border: 1px solid #111110 !important;
+    box-shadow: 4px 4px 0 #111110 !important;
 }
 
 .leaflet-popup-close-button {
-    color: #94a3b8 !important;
+    color: #111110 !important;
 }
 
 .leaflet-control-zoom a {
-    background-color: #121424 !important;
-    color: #f1f5f9 !important;
-    border-color: #262a47 !important;
+    background-color: #ffffff !important;
+    color: #111110 !important;
+    border-color: #111110 !important;
 }
 
 .leaflet-control-zoom a:hover {
-    background-color: #1a1d33 !important;
-    color: #22d3ee !important;
+    background-color: #111110 !important;
+    color: #ffffff !important;
 }

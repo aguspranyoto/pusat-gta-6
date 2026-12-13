@@ -19,47 +19,45 @@ function saveFoundIds(ids) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...new Set(ids)]));
     } catch {
-        // Ignore storage quota errors in private mode
+        // Ignore private browsing quota errors
     }
 }
 
-function createPinIcon(color, isFound) {
-    const opacity = isFound ? 0.45 : 1;
-    const ring = isFound ? '#10b981' : '#ffffff';
+function createPinIcon(code, isFound) {
+    const bg = isFound ? '#ffffff' : '#111110';
+    const fg = isFound ? '#656561' : '#ffffff';
+    const border = isFound ? '1px dashed #111110' : '1px solid #111110';
     return L.divIcon({
         className: 'leonida-pin-wrapper',
-        html: `<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;background:${color};border:2px solid ${ring};box-shadow:0 0 12px ${color}88;opacity:${opacity};transition:transform .15s ease;">
-            <span style="width:8px;height:8px;border-radius:9999px;background:#090a14;"></span>
-        </span>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13],
+        html: `<span style="display:flex;align-items:center;justify-content:center;width:28px;height:24px;background:${bg};color:${fg};border:${border};font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.04em;box-shadow:2px 2px 0 rgba(17,17,16,0.25);">${code || 'PI'}</span>`,
+        iconSize: [28, 24],
+        iconAnchor: [14, 12],
         popupAnchor: [0, -14],
     });
 }
 
 function buildPopupNode(marker, isFound, onToggleFound) {
     const root = document.createElement('div');
-    root.className = 'min-w-[230px] max-w-[280px] space-y-2 p-1 text-slate-100';
+    root.className = 'min-w-[230px] max-w-[280px] space-y-2 p-1 text-[#111110]';
 
     const header = document.createElement('div');
-    header.className = 'flex items-center justify-between gap-2';
+    header.className = 'flex items-center justify-between gap-2 border-b border-black/15 pb-1.5';
 
     const catBadge = document.createElement('span');
-    catBadge.className = 'rounded px-2 py-0.5 text-[11px] font-semibold text-slate-950';
-    catBadge.style.backgroundColor = marker.color;
+    catBadge.className = 'bg-[#111110] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-white';
     catBadge.textContent = marker.category_label;
     header.appendChild(catBadge);
 
     if (marker.region) {
         const region = document.createElement('span');
-        region.className = 'text-[11px] text-slate-400';
+        region.className = 'font-mono text-[10px] uppercase text-[#656561]';
         region.textContent = marker.region;
         header.appendChild(region);
     }
     root.appendChild(header);
 
     const title = document.createElement('h3');
-    title.className = 'text-sm font-bold text-white';
+    title.className = 'text-sm font-semibold text-[#111110]';
     title.textContent = marker.title;
     root.appendChild(title);
 
@@ -67,46 +65,46 @@ function buildPopupNode(marker, isFound, onToggleFound) {
         const img = document.createElement('img');
         img.src = marker.image_url;
         img.alt = marker.title;
-        img.className = 'aspect-video w-full rounded-lg border border-slate-700 object-cover';
+        img.className = 'aspect-video w-full border border-black/30 object-cover grayscale';
         root.appendChild(img);
     }
 
     const desc = document.createElement('p');
-    desc.className = 'text-xs leading-relaxed text-slate-300';
+    desc.className = 'text-xs leading-relaxed text-[#3a3a38]';
     desc.textContent = marker.description;
     root.appendChild(desc);
 
     if (marker.reward) {
         const reward = document.createElement('p');
-        reward.className = 'text-xs font-medium text-amber-300';
-        reward.textContent = `Hadiah: ${marker.reward}`;
+        reward.className = 'font-mono text-[11px] font-medium text-[#111110]';
+        reward.textContent = `HADIAH: ${marker.reward}`;
         root.appendChild(reward);
     }
 
     if (marker.unlock_requirement) {
         const req = document.createElement('p');
-        req.className = 'text-[11px] text-slate-400';
-        req.textContent = `Syarat: ${marker.unlock_requirement}`;
+        req.className = 'font-mono text-[11px] text-[#656561]';
+        req.textContent = `SYARAT: ${marker.unlock_requirement}`;
         root.appendChild(req);
     }
 
     const actions = document.createElement('div');
-    actions.className = 'flex flex-wrap items-center gap-2 pt-2 border-t border-slate-700/80';
+    actions.className = 'flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/15';
 
     const foundBtn = document.createElement('button');
     foundBtn.type = 'button';
     foundBtn.className = isFound
-        ? 'rounded-md bg-emerald-500/20 border border-emerald-400/50 px-2.5 py-1 text-xs font-semibold text-emerald-300'
-        : 'rounded-md bg-slate-800 border border-slate-600 px-2.5 py-1 text-xs font-semibold text-slate-200 hover:border-cyan-400';
-    foundBtn.textContent = isFound ? '✓ Sudah Ditemukan' : 'Tandai Ditemukan';
+        ? 'border border-dashed border-[#111110] bg-[#f4f4f2] px-2.5 py-1 font-mono text-[11px] font-medium text-[#111110]'
+        : 'border border-[#111110] bg-[#111110] px-2.5 py-1 font-mono text-[11px] font-medium text-white';
+    foundBtn.textContent = isFound ? '[✓] DITEMUKAN' : 'TANDAI DITEMUKAN';
     foundBtn.addEventListener('click', () => onToggleFound(marker.id));
     actions.appendChild(foundBtn);
 
     if (marker.related_article_url) {
         const link = document.createElement('a');
         link.href = marker.related_article_url;
-        link.className = 'rounded-md bg-cyan-400 px-2.5 py-1 text-xs font-bold text-slate-950';
-        link.textContent = 'Baca Panduan →';
+        link.className = 'font-mono text-[11px] font-medium text-[#111110] underline underline-offset-4';
+        link.textContent = 'Panduan ↗';
         actions.appendChild(link);
     }
 
@@ -219,7 +217,7 @@ window.leonidaMapApp = function (config) {
             for (const marker of this.filteredMarkers) {
                 const found = this.isFound(marker.id);
                 const pin = L.marker([marker.lat, marker.lng], {
-                    icon: createPinIcon(marker.color, found),
+                    icon: createPinIcon(marker.code, found),
                     title: marker.title,
                 });
 

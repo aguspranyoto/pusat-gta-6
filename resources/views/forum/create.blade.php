@@ -5,12 +5,13 @@
             ['label' => 'Buat Thread Baru'],
         ]" />
 
-        <div class="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-6 sm:p-8">
-            <h1 class="text-2xl font-bold text-white">Buat Thread Diskusi Baru</h1>
-            <p class="mt-1 text-sm text-[var(--color-ink-muted)]">Mulai topik baru di komunitas GTA 6 Indonesia dan dapatkan +5 poin reputasi.</p>
+        <div class="koval-sheet p-6 sm:p-8">
+            <p class="koval-label">/forum/buat</p>
+            <h1 class="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)]">Buat Thread Diskusi Baru</h1>
+            <p class="mt-1 text-sm text-[var(--body)]">Mulai topik baru di komunitas GTA 6 Indonesia dan dapatkan +5 poin reputasi.</p>
 
             @if (auth()->user()->created_at?->gt(now()->subDays(3)) && ! auth()->user()->isStaff())
-                <div class="mt-4 rounded-xl border border-amber-500/30 bg-amber-950/40 p-3.5 text-xs text-amber-200">
+                <div class="koval-sheet--dashed mt-4 p-3.5 font-mono text-xs text-[var(--body)]">
                     Catatan anti-spam: Akun yang baru mendaftar (&lt; 3 hari) belum diizinkan menyertakan tautan eksternal pada judul maupun isi thread.
                 </div>
             @endif
@@ -27,8 +28,8 @@
                 </div>
 
                 <div>
-                    <label for="category_id" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Kategori Forum</label>
-                    <select id="category_id" name="category_id" required class="mt-1.5 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3.5 text-sm text-white">
+                    <label for="category_id" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Kategori Forum</label>
+                    <select id="category_id" name="category_id" required class="koval-input mt-1.5">
                         <option value="">-- Pilih Kategori --</option>
                         @foreach ($categories as $cat)
                             <option value="{{ $cat->id }}" @selected((int) old('category_id', $selectedCategoryId) === $cat->id)>
@@ -36,11 +37,11 @@
                             </option>
                         @endforeach
                     </select>
-                    @error('category_id') <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p> @enderror
+                    @error('category_id') <p class="mt-1.5 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
-                    <label for="title" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Judul Thread</label>
+                    <label for="title" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Judul Thread</label>
                     <input
                         id="title"
                         type="text"
@@ -50,17 +51,17 @@
                         minlength="8"
                         maxlength="180"
                         placeholder="Contoh: Cara tercepat mendapatkan modal awal di Port Gellhorn?"
-                        class="mt-1.5 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3.5 text-sm text-white"
+                        class="koval-input mt-1.5"
                     >
-                    @error('title') <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p> @enderror
+                    @error('title') <p class="mt-1.5 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between">
-                        <label for="body" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Isi Diskusi (Markdown)</label>
-                        <div class="flex gap-1 text-xs">
-                            <button type="button" @click="tab = 'tulis'" :class="tab === 'tulis' ? 'bg-[var(--color-surface-elevated)] text-[var(--color-cyan)]' : 'text-[var(--color-ink-muted)]'" class="rounded-md px-2.5 py-1 font-semibold">Tulis</button>
-                            <button type="button" @click="tab = 'panduan'" :class="tab === 'panduan' ? 'bg-[var(--color-surface-elevated)] text-[var(--color-cyan)]' : 'text-[var(--color-ink-muted)]'" class="rounded-md px-2.5 py-1 font-semibold">Panduan Markdown</button>
+                        <label for="body" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Isi Diskusi (Markdown)</label>
+                        <div class="flex gap-1 font-mono text-xs">
+                            <button type="button" @click="tab = 'tulis'" :class="tab === 'tulis' ? 'bg-[var(--ink)] text-[var(--ground)]' : 'border border-[var(--hairline)] text-[var(--quiet)]'" class="px-2.5 py-1 font-medium">Tulis</button>
+                            <button type="button" @click="tab = 'panduan'" :class="tab === 'panduan' ? 'bg-[var(--ink)] text-[var(--ground)]' : 'border border-[var(--hairline)] text-[var(--quiet)]'" class="px-2.5 py-1 font-medium">Panduan Markdown</button>
                         </div>
                     </div>
 
@@ -73,27 +74,28 @@
                         required
                         minlength="20"
                         placeholder="Jelaskan teori, pertanyaan, atau detail spesifikasi Anda secara jelas..."
-                        class="mt-1.5 block w-full rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] p-3.5 text-sm text-white"
+                        class="koval-input mt-1.5"
                     ></textarea>
 
-                    <div x-show="tab === 'panduan'" x-cloak class="mt-1.5 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] p-4 text-xs leading-relaxed text-[var(--color-ink-secondary)]">
-                        <p class="font-semibold text-white">Sintaks Markdown Aman yang Didukung:</p>
-                        <ul class="mt-2 list-disc space-y-1 pl-5">
+                    <div x-show="tab === 'panduan'" x-cloak class="koval-sheet--tinted mt-1.5 p-4 text-xs leading-relaxed text-[var(--body)]">
+                        <p class="font-mono font-semibold text-[var(--ink)] uppercase">Sintaks Markdown Aman yang Didukung:</p>
+                        <ul class="mt-2 list-square space-y-1 pl-5">
                             <li><code>**teks tebal**</code> dan <code>*teks miring*</code></li>
                             <li><code>## Sub-judul</code> untuk memecah pembahasan panjang</li>
                             <li><code>- item daftar</code> atau <code>1. langkah pertama</code></li>
                             <li><code>&gt; kutipan</code> untuk menyitir teori atau catatan patch</li>
                         </ul>
-                        <p class="mt-3 text-[var(--color-ink-muted)]">Jumlah karakter saat ini: <strong class="text-white" x-text="body.length"></strong></p>
+                        <p class="mt-3 font-mono text-[var(--quiet)]">Jumlah karakter saat ini: <strong class="text-[var(--ink)]" x-text="body.length"></strong></p>
                     </div>
 
-                    @error('body') <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p> @enderror
+                    @error('body') <p class="mt-1.5 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-2">
-                    <a href="{{ route('forum.index') }}" class="inline-flex min-h-11 items-center rounded-lg border border-[var(--color-border-subtle)] px-4 text-sm text-[var(--color-ink-muted)]">Batal</a>
-                    <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-[var(--color-vice)] px-6 text-sm font-semibold text-white hover:bg-[var(--color-vice-light)]">
-                        Publikasikan Thread
+                    <a href="{{ route('forum.index') }}" class="cut-button cut-button--ghost">Batal</a>
+                    <button type="submit" class="cut-button">
+                        <span>Publikasikan thread</span>
+                        <span aria-hidden="true">&#8599;</span>
                     </button>
                 </div>
             </form>

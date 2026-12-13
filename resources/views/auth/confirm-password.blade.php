@@ -1,17 +1,19 @@
 <x-guest-layout title="Konfirmasi Kata Sandi">
-    <h1 class="text-xl font-bold text-[var(--color-ink)]">Konfirmasi Keamanan</h1>
-    <p class="mt-1 text-sm text-[var(--color-ink-muted)]">Masukkan kata sandi Anda untuk melanjutkan aksi sensitif ini.</p>
+    <p class="koval-label">/confirm-password</p>
+    <h1 class="mt-1 text-xl font-bold tracking-tight text-[var(--ink)]">Konfirmasi Keamanan</h1>
+    <p class="mt-1 text-sm text-[var(--body)]">Masukkan kata sandi Anda untuk melanjutkan aksi sensitif ini.</p>
 
     <form method="POST" action="{{ route('password.confirm') }}" class="mt-5 space-y-4">
         @csrf
         <div>
-            <label for="password" class="block text-sm font-medium text-[var(--color-ink-secondary)]">Kata Sandi</label>
-            <input id="password" type="password" name="password" required autocomplete="current-password" class="mt-1.5 block min-h-11 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3.5 text-sm text-[var(--color-ink)]">
-            @error('password') <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p> @enderror
+            <label for="password" class="block font-mono text-xs font-medium text-[var(--ink)] uppercase">Kata Sandi</label>
+            <input id="password" type="password" name="password" required autocomplete="current-password" class="koval-input mt-1.5">
+            @error('password') <p class="mt-1.5 font-mono text-xs font-semibold text-[var(--ink)]">{{ $message }}</p> @enderror
         </div>
 
-        <button type="submit" class="flex min-h-11 w-full items-center justify-center rounded-lg bg-[var(--color-vice)] px-4 text-sm font-semibold text-white hover:bg-[var(--color-vice-light)]">
-            Konfirmasi
+        <button type="submit" class="cut-button w-full">
+            <span>Konfirmasi</span>
+            <span aria-hidden="true">&#8599;</span>
         </button>
     </form>
 </x-guest-layout>

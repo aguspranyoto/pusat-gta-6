@@ -13,9 +13,12 @@
     <div class="mx-auto max-w-3xl">
         <x-breadcrumb :items="[['label' => $meta['title']]]" />
 
-        <article class="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-6 sm:p-10">
-            <h1 class="text-2xl font-bold text-[var(--color-ink)] sm:text-3xl">{{ $meta['title'] }}</h1>
-            <p class="mt-2 text-sm text-[var(--color-ink-muted)]">Diperbarui Desember 2026 • PusatGTA6.id</p>
+        <article class="koval-sheet p-6 sm:p-10">
+            <p class="koval-label">/dokumen/{{ $pageKey }}</p>
+            <h1 class="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">{{ $meta['title'] }}</h1>
+            <p class="mt-2 border-b border-[var(--hairline)] pb-5 font-mono text-xs text-[var(--quiet)]">
+                Diperbarui Desember 2026 &bull; PusatGTA6.id
+            </p>
 
             <div class="prose-leonida mt-8">
                 @if ($pageKey === 'tentang')
@@ -33,14 +36,14 @@
                     <p>PusatGTA6.id adalah portal komunitas penggemar independen berbahasa Indonesia dan <strong>tidak berafiliasi, disponsori, didukung, atau disahkan</strong> oleh Rockstar Games maupun Take-Two Interactive Software, Inc.</p>
                     <p>Seluruh merek dagang, nama karakter, lokasi, logo, dan materi hak cipta <em>Grand Theft Auto</em> dan <em>Grand Theft Auto VI</em> sepenuhnya adalah milik Rockstar Games / Take-Two Interactive Software, Inc.</p>
                     <h2>Kebijakan Tautan Eksternal &amp; Mod</h2>
-                    <p>PusatGTA6.id tidak menyimpan, mendistribusikan ulang, atau menyediakan hosting langsung atas file mod (`.zip`, `.rar`, `.7z`, `.oiv`, `.exe`, `.dll`). Pengguna bertanggung jawab penuh saat mengunduh dan memasang modifikasi dari situs pihak ketiga serta wajib membuat cadangan file gim terlebih dahulu.</p>
+                    <p>PusatGTA6.id tidak menyimpan, mendistribusikan ulang, atau menyediakan hosting langsung atas file mod (<code>.zip</code>, <code>.rar</code>, <code>.7z</code>, <code>.oiv</code>, <code>.exe</code>, <code>.dll</code>). Pengguna bertanggung jawab penuh saat mengunduh dan memasang modifikasi dari situs pihak ketiga serta wajib membuat cadangan file gim terlebih dahulu.</p>
                 @elseif ($pageKey === 'kebijakan-privasi')
                     <h2>Data yang Kami Kumpulkan</h2>
                     <p>Saat Anda mendaftar menggunakan email atau <strong>Masuk dengan Google</strong>, kami hanya menyimpan informasi minimal yang dibutuhkan untuk identitas komunitas: nama tampilan, alamat email, username, dan foto profil (opsional).</p>
                     <h2>Cookie, Sesi &amp; Layanan Pihak Ketiga</h2>
                     <ul>
                         <li>Cookie sesi dipakai untuk menjaga status login dan perlindungan keamanan CSRF.</li>
-                        <li>Status lokasi "Sudah Ditemukan" pada Peta Interaktif Leonida disimpan secara lokal di <code>localStorage</code> browser Anda tanpa dikirim ke server kami.</li>
+                        <li>Status lokasi &ldquo;Sudah Ditemukan&rdquo; pada Peta Interaktif Leonida disimpan secara lokal di <code>localStorage</code> browser Anda tanpa dikirim ke server kami.</li>
                         <li>Situs ini dapat menampilkan iklan Google AdSense dan tautan afiliasi yang diberi label transparan sesuai kebijakan periklanan Google.</li>
                     </ul>
                     <h2>Penghapusan Akun &amp; Permintaan Data</h2>
@@ -70,7 +73,7 @@
                     <ul>
                         <li><strong>Home Sponsored Banner:</strong> Banner promosi eksklusif berlabel <em>Sponsor</em> di halaman utama portal.</li>
                         <li><strong>Pinned Sponsored Thread:</strong> Topik promosi komunitas/server RP yang disematkan pada kategori Forum terkait.</li>
-                        <li><strong>Sidebar Recommendation Card:</strong> Kartu penawaran gaming berlabel transparan dengan atribut <code>rel="sponsored"</code>.</li>
+                        <li><strong>Sidebar Recommendation Card:</strong> Kartu penawaran gaming berlabel transparan dengan atribut <code>rel=&quot;sponsored&quot;</code>.</li>
                     </ul>
                     <p>Hubungi <code>iklan@pusatgta6.id</code> dengan menyertakan profil komunitas/brand serta periode tayang yang diinginkan. Kami menolak segala bentuk promosi judi online, pinjol ilegal, dan situs ilegal.</p>
                 @endif

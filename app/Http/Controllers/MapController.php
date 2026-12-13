@@ -16,6 +16,7 @@ class MapController extends Controller
             'value' => $cat->value,
             'label' => $cat->label(),
             'color' => $cat->color(),
+            'code' => $cat->code(),
         ])->all();
 
         return view('map.index', [
@@ -55,6 +56,7 @@ class MapController extends Controller
                         'category' => $marker->category->value,
                         'category_label' => $marker->category->label(),
                         'color' => $marker->category->color(),
+                        'code' => $marker->category->code(),
                         'title' => $marker->title,
                         'description' => $marker->description,
                         'lat' => (float) $marker->lat_coord,

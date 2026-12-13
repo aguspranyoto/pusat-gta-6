@@ -17,22 +17,20 @@
         })"
         class="relative flex flex-col lg:h-[calc(100vh-4rem)] lg:flex-row"
     >
-        {{-- TACTICAL SIDEBAR DOCK --}}
-        <aside class="flex w-full shrink-0 flex-col border-b border-[var(--color-border-subtle)] bg-[#0b0e1c] lg:w-96 lg:border-b-0 lg:border-r">
-            <div class="border-b border-[var(--color-border-subtle)] p-5">
-                <p class="font-[family-name:var(--font-hud)] text-[11px] font-semibold tracking-wider text-[var(--color-cyan)] uppercase">
-                    Tactical Atlas • State of Leonida
-                </p>
-                <h1 class="mt-1 text-xl font-bold text-white">Peta Interaktif Leonida</h1>
+        {{-- MONOCHROME TACTICAL SIDEBAR DOCK --}}
+        <aside class="flex w-full shrink-0 flex-col border-b border-[var(--border)] bg-[var(--ground)] lg:w-96 lg:border-b-0 lg:border-r">
+            <div class="border-b border-[var(--hairline)] p-5">
+                <p class="koval-label">/peta &bull; State of Leonida</p>
+                <h1 class="mt-1 text-xl font-bold tracking-tight text-[var(--ink)]">Peta Interaktif Leonida</h1>
 
                 {{-- Discovery Progress Bar (localStorage) --}}
-                <div class="mt-4 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-3">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="text-[var(--color-ink-secondary)]">Progres Penemuan Lokal</span>
-                        <span class="font-[family-name:var(--font-hud)] font-bold text-emerald-300 tabular-nums" x-text="foundPercentage + '%'">0%</span>
+                <div class="koval-sheet--dashed mt-4 p-3">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-[var(--quiet)]">Progres Penemuan Lokal</span>
+                        <span class="font-bold text-[var(--ink)] tabular-nums" x-text="foundPercentage + '%'">0%</span>
                     </div>
-                    <div class="mt-2 h-2 overflow-hidden rounded-full bg-[var(--color-canvas)]">
-                        <div class="h-full rounded-full bg-gradient-to-r from-[var(--color-cyan)] to-emerald-400 transition-all" :style="'width:' + foundPercentage + '%'"></div>
+                    <div class="mt-2 h-2 overflow-hidden border border-[var(--border)] bg-[var(--light)]">
+                        <div class="h-full bg-[var(--ink)] transition-all" :style="'width:' + foundPercentage + '%'"></div>
                     </div>
                 </div>
 
@@ -45,18 +43,18 @@
                         x-model="search"
                         @input="renderMarkers()"
                         placeholder="Cari Vice Beach, Grassrivers, senjata..."
-                        class="min-h-10 w-full rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-canvas)] px-3 text-sm text-white placeholder-[var(--color-ink-muted)]"
+                        class="koval-input !min-h-10"
                     >
                 </div>
             </div>
 
             {{-- Category Toggles --}}
-            <div class="border-b border-[var(--color-border-subtle)] p-4">
-                <div class="flex items-center justify-between text-xs">
-                    <span class="font-[family-name:var(--font-hud)] font-semibold text-[var(--color-ink-muted)] uppercase">Filter Pin</span>
-                    <div class="flex gap-2">
-                        <button type="button" @click="selectAllCategories()" class="text-[var(--color-cyan)] hover:underline">Semua</button>
-                        <button type="button" @click="clearAllCategories()" class="text-[var(--color-ink-muted)] hover:text-white">Reset</button>
+            <div class="border-b border-[var(--hairline)] p-4">
+                <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="koval-label">Filter Pin</span>
+                    <div class="flex gap-3">
+                        <button type="button" @click="selectAllCategories()" class="koval-link text-[var(--ink)]">Semua</button>
+                        <button type="button" @click="clearAllCategories()" class="text-[var(--quiet)] hover:text-[var(--ink)]">Reset</button>
                     </div>
                 </div>
 
@@ -65,38 +63,41 @@
                         <button
                             type="button"
                             @click="toggleCategory('{{ $cat['value'] }}')"
-                            :class="activeCategories.includes('{{ $cat['value'] }}') ? 'border-white/30 bg-[var(--color-surface-elevated)] text-white' : 'border-[var(--color-border-subtle)] bg-transparent text-[var(--color-ink-muted)] opacity-60'"
-                            class="inline-flex min-h-9 items-center gap-2 rounded-lg border px-2.5 text-xs font-medium transition"
+                            :class="activeCategories.includes('{{ $cat['value'] }}') ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]' : 'border-[var(--border)] bg-[var(--ground)] text-[var(--quiet)]'"
+                            class="inline-flex min-h-9 items-center gap-2 border px-2.5 font-mono text-xs font-medium transition-colors"
                         >
-                            <span class="h-2.5 w-2.5 rounded-full" style="background-color: {{ $cat['color'] }}"></span>
+                            <span class="border border-current px-1 text-[10px] font-bold">{{ $cat['code'] }}</span>
                             <span>{{ $cat['label'] }}</span>
                         </button>
                     @endforeach
                 </div>
 
-                <label class="mt-3 inline-flex items-center gap-2 text-xs text-[var(--color-ink-secondary)]">
-                    <input type="checkbox" x-model="hideFound" @change="renderMarkers()" class="h-4 w-4 rounded border-[var(--color-border-subtle)] bg-[var(--color-canvas)]">
+                <label class="mt-3 inline-flex items-center gap-2 font-mono text-xs text-[var(--body)]">
+                    <input type="checkbox" x-model="hideFound" @change="renderMarkers()" class="h-4 w-4 border border-[var(--ink)] accent-[#111110]">
                     <span>Sembunyikan titik yang sudah ditemukan</span>
                 </label>
             </div>
 
             {{-- Filtered Marker Quick List --}}
             <div class="max-h-64 flex-1 overflow-y-auto p-3 lg:max-h-none">
-                <p class="px-2 pb-2 text-xs text-[var(--color-ink-muted)]">
-                    Menampilkan <strong class="text-white" x-text="filteredMarkers.length">0</strong> titik lokasi
+                <p class="px-2 pb-2 font-mono text-xs text-[var(--quiet)]">
+                    Menampilkan <strong class="text-[var(--ink)]" x-text="filteredMarkers.length">0</strong> titik lokasi
                 </p>
-                <div class="space-y-1.5">
+                <div class="divide-y divide-[var(--hairline)] border border-[var(--hairline)] bg-[var(--ground)]">
                     <template x-for="m in filteredMarkers" :key="m.id">
                         <button
                             type="button"
                             @click="focusMarker(m)"
-                            class="flex w-full items-start gap-2.5 rounded-lg border border-transparent bg-[var(--color-surface)]/70 p-2.5 text-left transition hover:border-[var(--color-cyan)]/50 hover:bg-[var(--color-surface-elevated)]"
+                            class="group flex w-full items-start justify-between gap-2.5 p-2.5 text-left transition-colors hover:bg-[var(--light)]"
                         >
-                            <span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full" :style="'background-color:' + m.color"></span>
-                            <div class="min-w-0 flex-1">
-                                <p class="truncate text-xs font-semibold text-white" :class="isFound(m.id) ? 'line-through opacity-60' : ''" x-text="m.title"></p>
-                                <p class="text-[11px] text-[var(--color-ink-muted)]" x-text="(m.region ? m.region + ' • ' : '') + m.category_label"></p>
+                            <div class="flex min-w-0 items-start gap-2.5">
+                                <span class="mt-0.5 inline-flex h-5 w-6 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--ink)] font-mono text-[10px] font-bold text-[var(--ground)]" x-text="m.code"></span>
+                                <div class="min-w-0">
+                                    <p class="truncate text-xs font-semibold text-[var(--ink)]" :class="isFound(m.id) ? 'line-through opacity-50' : ''" x-text="m.title"></p>
+                                    <p class="font-mono text-[11px] text-[var(--quiet)]" x-text="(m.region ? m.region + ' • ' : '') + m.category_label"></p>
+                                </div>
                             </div>
+                            <span class="shrink-0 font-mono text-xs text-[var(--ink)]" aria-hidden="true">&#8599;</span>
                         </button>
                     </template>
                 </div>
@@ -104,9 +105,9 @@
         </aside>
 
         {{-- LEAFLET MAP CANVAS --}}
-        <div class="relative h-[62vh] flex-1 bg-[#071120] lg:h-full">
+        <div class="relative h-[62vh] flex-1 bg-[var(--light)] lg:h-full">
             <div x-ref="mapContainer" class="h-full w-full"></div>
-            <div x-show="loading" class="absolute inset-0 z-10 flex items-center justify-center bg-[#071120]/80 text-sm text-[var(--color-cyan)]">
+            <div x-show="loading" class="absolute inset-0 z-10 flex items-center justify-center bg-[var(--ground)]/85 font-mono text-xs uppercase tracking-wider text-[var(--ink)]">
                 Memuat peta dan koordinat Leonida...
             </div>
         </div>

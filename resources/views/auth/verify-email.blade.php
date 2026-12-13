@@ -1,11 +1,12 @@
 <x-guest-layout title="Verifikasi Email">
-    <h1 class="text-xl font-bold text-[var(--color-ink)]">Verifikasi Alamat Email</h1>
-    <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+    <p class="koval-label">/verify-email</p>
+    <h1 class="mt-1 text-xl font-bold tracking-tight text-[var(--ink)]">Verifikasi Alamat Email</h1>
+    <p class="mt-2 text-sm leading-relaxed text-[var(--body)]">
         Terima kasih telah bergabung! Silakan klik tautan verifikasi yang kami kirim ke email Anda sebelum melanjutkan.
     </p>
 
     @if (session('status') === 'verification-link-sent')
-        <div class="mt-4 rounded-lg border border-emerald-500/40 bg-emerald-950/60 p-3 text-sm text-emerald-200">
+        <div class="koval-sheet--dashed mt-4 p-3 font-mono text-xs text-[var(--ink)]">
             Tautan verifikasi baru telah dikirim ke alamat email akun Anda.
         </div>
     @endif
@@ -13,14 +14,15 @@
     <div class="mt-6 flex items-center justify-between gap-3">
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
-            <button type="submit" class="inline-flex min-h-11 items-center rounded-lg bg-[var(--color-vice)] px-4 text-sm font-semibold text-white hover:bg-[var(--color-vice-light)]">
-                Kirim Ulang Email
+            <button type="submit" class="cut-button !min-h-10 !text-xs">
+                <span>Kirim ulang email</span>
+                <span aria-hidden="true">&#8599;</span>
             </button>
         </form>
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="text-sm font-medium text-[var(--color-ink-muted)] hover:text-white">
+            <button type="submit" class="koval-link font-mono text-xs text-[var(--ink)]">
                 Keluar
             </button>
         </form>

@@ -2,10 +2,10 @@
     <div class="space-y-8">
         {{-- Content Reports Queue --}}
         <section>
-            <h2 class="text-lg font-bold text-white">Antrean Laporan Komunitas</h2>
-            <div class="mt-3 overflow-x-auto rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
+            <h2 class="koval-label">Antrean Laporan Komunitas</h2>
+            <div class="koval-sheet mt-3 overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs text-[var(--color-ink-muted)] uppercase">
+                    <thead class="border-b border-[var(--border)] bg-[var(--light)] font-mono text-xs text-[var(--quiet)] uppercase">
                         <tr>
                             <th class="px-4 py-3">Target</th>
                             <th class="px-4 py-3">Alasan &amp; Catatan</th>
@@ -14,39 +14,39 @@
                             <th class="px-4 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-[var(--color-border-subtle)]/60">
+                    <tbody class="divide-y divide-[var(--hairline)]">
                         @forelse ($reports as $report)
                             <tr>
-                                <td class="px-4 py-3 font-mono text-xs text-[var(--color-cyan)]">{{ $report->reportable_type }} #{{ $report->reportable_id }}</td>
+                                <td class="px-4 py-3 font-mono text-xs text-[var(--ink)]">{{ $report->reportable_type }} #{{ $report->reportable_id }}</td>
                                 <td class="px-4 py-3">
-                                    <p class="font-semibold text-white">{{ $report->reason }}</p>
+                                    <p class="font-semibold text-[var(--ink)]">{{ $report->reason }}</p>
                                     @if ($report->notes)
-                                        <p class="text-xs text-[var(--color-ink-muted)]">{{ $report->notes }}</p>
+                                        <p class="text-xs text-[var(--body)]">{{ $report->notes }}</p>
                                     @endif
                                 </td>
-                                <td class="px-4 py-3 text-xs">{{ $report->reporter->name }}</td>
-                                <td class="px-4 py-3 text-xs">{{ $report->status }}</td>
+                                <td class="px-4 py-3 font-mono text-xs text-[var(--body)]">{{ $report->reporter->name }}</td>
+                                <td class="px-4 py-3"><span class="koval-tag">{{ strtoupper($report->status) }}</span></td>
                                 <td class="px-4 py-3 text-right">
                                     @if ($report->status === 'open')
                                         <div class="inline-flex gap-2">
                                             <form method="POST" action="{{ route('admin.forum.reports.resolve', $report) }}">
                                                 @csrf
                                                 <input type="hidden" name="status" value="resolved">
-                                                <button type="submit" class="rounded bg-emerald-950 px-2.5 py-1 text-xs font-semibold text-emerald-300">Selesaikan</button>
+                                                <button type="submit" class="border border-[var(--ink)] bg-[var(--ink)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--ground)]">Selesaikan</button>
                                             </form>
                                             <form method="POST" action="{{ route('admin.forum.reports.resolve', $report) }}">
                                                 @csrf
                                                 <input type="hidden" name="status" value="dismissed">
-                                                <button type="submit" class="rounded bg-slate-800 px-2.5 py-1 text-xs text-slate-300">Abaikan</button>
+                                                <button type="submit" class="border border-[var(--border)] bg-[var(--ground)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]">Abaikan</button>
                                             </form>
                                         </div>
                                     @else
-                                        <span class="text-xs text-[var(--color-ink-muted)]">oleh {{ $report->resolver?->name ?? '-' }}</span>
+                                        <span class="font-mono text-xs text-[var(--quiet)]">oleh {{ $report->resolver?->name ?? '-' }}</span>
                                     @endif
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-4 py-6 text-center text-sm text-[var(--color-ink-muted)]">Belum ada laporan konten.</td></tr>
+                            <tr><td colspan="5" class="px-4 py-6 text-center text-sm text-[var(--quiet)]">Belum ada laporan konten.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -55,46 +55,46 @@
 
         {{-- Forum Threads Moderation --}}
         <section>
-            <h2 class="text-lg font-bold text-white">Manajemen Thread Forum</h2>
-            <div class="mt-3 overflow-x-auto rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
+            <h2 class="koval-label">Manajemen Thread Forum</h2>
+            <div class="koval-sheet mt-3 overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs text-[var(--color-ink-muted)] uppercase">
+                    <thead class="border-b border-[var(--border)] bg-[var(--light)] font-mono text-xs text-[var(--quiet)] uppercase">
                         <tr>
                             <th class="px-4 py-3">Thread</th>
                             <th class="px-4 py-3">Status</th>
                             <th class="px-4 py-3 text-right">Moderasi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-[var(--color-border-subtle)]/60">
+                    <tbody class="divide-y divide-[var(--hairline)]">
                         @foreach ($threads as $thread)
                             <tr>
                                 <td class="px-4 py-3">
-                                    <a href="{{ $thread->canonicalUrl() }}" target="_blank" class="font-semibold text-white hover:text-[var(--color-cyan)]">{{ $thread->title }}</a>
-                                    <p class="text-xs text-[var(--color-ink-muted)]">{{ $thread->category->name }} &bull; oleh {{ $thread->user->name }} &bull; {{ $thread->replies_count }} balasan</p>
+                                    <a href="{{ $thread->canonicalUrl() }}" target="_blank" class="koval-link font-semibold text-[var(--ink)]">{{ $thread->title }} &#8599;</a>
+                                    <p class="mt-0.5 font-mono text-xs text-[var(--quiet)]">{{ $thread->category->name }} &bull; oleh {{ $thread->user->name }} &bull; {{ $thread->replies_count }} balasan</p>
                                 </td>
-                                <td class="px-4 py-3 text-xs">
-                                    {{ $thread->is_pinned ? '[Pin] ' : '' }}{{ $thread->is_locked ? '[Lock] ' : '' }}{{ $thread->is_sponsored ? '[Sponsor]' : '' }}
+                                <td class="px-4 py-3 font-mono text-xs text-[var(--ink)]">
+                                    {{ $thread->is_pinned ? '[PIN] ' : '' }}{{ $thread->is_locked ? '[LOCK] ' : '' }}{{ $thread->is_sponsored ? '[SPONSOR]' : '' }}
                                 </td>
                                 <td class="px-4 py-3 text-right">
-                                    <div class="inline-flex flex-wrap justify-end gap-1.5 text-xs">
+                                    <div class="inline-flex flex-wrap justify-end gap-1.5 font-mono text-xs">
                                         <form method="POST" action="{{ route('admin.forum.threads.pin', $thread) }}">
                                             @csrf
-                                            <button type="submit" class="rounded border border-[var(--color-border-subtle)] px-2.5 py-1 text-violet-300">{{ $thread->is_pinned ? 'Unpin' : 'Pin' }}</button>
+                                            <button type="submit" class="border border-[var(--border)] px-2.5 py-1 text-[var(--ink)] hover:bg-[var(--light)]">{{ $thread->is_pinned ? 'Unpin' : 'Pin' }}</button>
                                         </form>
                                         <form method="POST" action="{{ route('admin.forum.threads.lock', $thread) }}">
                                             @csrf
-                                            <button type="submit" class="rounded border border-[var(--color-border-subtle)] px-2.5 py-1 text-amber-300">{{ $thread->is_locked ? 'Unlock' : 'Lock' }}</button>
+                                            <button type="submit" class="border border-[var(--border)] px-2.5 py-1 text-[var(--ink)] hover:bg-[var(--light)]">{{ $thread->is_locked ? 'Unlock' : 'Lock' }}</button>
                                         </form>
                                         @if (auth()->user()->isAdmin())
                                             <form method="POST" action="{{ route('admin.forum.threads.sponsor', $thread) }}">
                                                 @csrf
-                                                <button type="submit" class="rounded border border-[var(--color-border-subtle)] px-2.5 py-1 text-cyan-300">{{ $thread->is_sponsored ? 'Un-Sponsor' : 'Sponsor' }}</button>
+                                                <button type="submit" class="border border-[var(--border)] px-2.5 py-1 text-[var(--ink)] hover:bg-[var(--light)]">{{ $thread->is_sponsored ? 'Un-Sponsor' : 'Sponsor' }}</button>
                                             </form>
                                         @endif
                                         <form method="POST" action="{{ route('admin.forum.threads.destroy', $thread) }}" onsubmit="return confirm('Hapus thread ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded bg-rose-950 px-2.5 py-1 text-rose-300">Hapus</button>
+                                            <button type="submit" class="border border-[var(--ink)] bg-[var(--ink)] px-2.5 py-1 text-[var(--ground)]">Hapus</button>
                                         </form>
                                     </div>
                                 </td>

@@ -1,12 +1,15 @@
 <x-admin-layout title="Manajemen Sponsor & Afiliasi">
-    <div class="flex items-center justify-between gap-4">
-        <p class="text-sm text-[var(--color-ink-muted)]">Kelola banner sponsor komunitas dan kartu afiliasi gaming dengan label transparan dan <code>rel="sponsored"</code>.</p>
-        <a href="{{ route('admin.sponsored-slots.create') }}" class="inline-flex min-h-10 shrink-0 items-center rounded-lg bg-[var(--color-vice)] px-4 text-xs font-semibold text-white">+ Tambah Slot</a>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm text-[var(--body)]">Kelola banner sponsor komunitas dan kartu afiliasi gaming dengan label transparan dan <code>rel=&quot;sponsored&quot;</code>.</p>
+        <a href="{{ route('admin.sponsored-slots.create') }}" class="cut-button !min-h-10 shrink-0 !text-xs">
+            <span>Tambah slot</span>
+            <span aria-hidden="true">&#8599;</span>
+        </a>
     </div>
 
-    <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
+    <div class="koval-sheet mt-6 overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs text-[var(--color-ink-muted)] uppercase">
+            <thead class="border-b border-[var(--border)] bg-[var(--light)] font-mono text-xs text-[var(--quiet)] uppercase">
                 <tr>
                     <th class="px-4 py-3">Judul &amp; URL</th>
                     <th class="px-4 py-3">Penempatan</th>
@@ -16,24 +19,26 @@
                     <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[var(--color-border-subtle)]/60">
+            <tbody class="divide-y divide-[var(--hairline)]">
                 @foreach ($slots as $slot)
-                    <tr>
+                    <tr class="hover:bg-[var(--light)]/60">
                         <td class="px-4 py-3">
-                            <p class="font-semibold text-white">{{ $slot->title }}</p>
-                            <p class="text-xs text-[var(--color-cyan)]">{{ $slot->target_url }}</p>
+                            <p class="font-semibold text-[var(--ink)]">{{ $slot->title }}</p>
+                            <p class="font-mono text-xs text-[var(--quiet)]">{{ $slot->target_url }}</p>
                         </td>
-                        <td class="px-4 py-3 font-mono text-xs">{{ $slot->placement }}</td>
-                        <td class="px-4 py-3 text-xs">{{ $slot->slot_type }} ({{ $slot->badge_label }})</td>
-                        <td class="px-4 py-3 font-mono text-xs tabular-nums">{{ number_format($slot->clicks_count) }}</td>
-                        <td class="px-4 py-3 text-xs">{{ $slot->is_active ? 'Aktif' : 'Nonaktif' }}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-[var(--ink)]">{{ $slot->placement }}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-[var(--body)]">{{ $slot->slot_type }} ({{ $slot->badge_label }})</td>
+                        <td class="px-4 py-3 font-mono text-xs tabular-nums text-[var(--ink)]">{{ number_format($slot->clicks_count) }}</td>
+                        <td class="px-4 py-3">
+                            <span class="koval-tag {{ $slot->is_active ? 'koval-tag--solid' : 'koval-tag--dashed' }}">{{ $slot->is_active ? 'AKTIF' : 'NONAKTIF' }}</span>
+                        </td>
                         <td class="px-4 py-3 text-right">
-                            <div class="inline-flex gap-2 text-xs">
-                                <a href="{{ route('admin.sponsored-slots.edit', $slot) }}" class="text-amber-300 hover:underline">Edit</a>
+                            <div class="inline-flex gap-3 font-mono text-xs">
+                                <a href="{{ route('admin.sponsored-slots.edit', $slot) }}" class="koval-link text-[var(--ink)]">Edit</a>
                                 <form method="POST" action="{{ route('admin.sponsored-slots.destroy', $slot) }}" onsubmit="return confirm('Hapus slot ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-rose-400 hover:underline">Hapus</button>
+                                    <button type="submit" class="koval-link text-[var(--quiet)] hover:text-[var(--ink)]">Hapus</button>
                                 </form>
                             </div>
                         </td>

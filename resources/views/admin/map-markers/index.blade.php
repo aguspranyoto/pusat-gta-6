@@ -1,12 +1,15 @@
 <x-admin-layout title="Manajemen Pin Peta Leonida">
-    <div class="flex items-center justify-between gap-4">
-        <p class="text-sm text-[var(--color-ink-muted)]">Kelola titik lokasi pada peta interaktif <code>/peta</code>. Setiap perubahan langsung membersihkan cache JSON peta.</p>
-        <a href="{{ route('admin.map-markers.create') }}" class="inline-flex min-h-10 shrink-0 items-center rounded-lg bg-[var(--color-vice)] px-4 text-xs font-semibold text-white">+ Tambah Pin Lokasi</a>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm text-[var(--body)]">Kelola titik lokasi pada peta interaktif <code>/peta</code>. Setiap perubahan langsung membersihkan cache JSON peta.</p>
+        <a href="{{ route('admin.map-markers.create') }}" class="cut-button !min-h-10 shrink-0 !text-xs">
+            <span>Tambah pin lokasi</span>
+            <span aria-hidden="true">&#8599;</span>
+        </a>
     </div>
 
-    <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
+    <div class="koval-sheet mt-6 overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs text-[var(--color-ink-muted)] uppercase">
+            <thead class="border-b border-[var(--border)] bg-[var(--light)] font-mono text-xs text-[var(--quiet)] uppercase">
                 <tr>
                     <th class="px-4 py-3">Lokasi</th>
                     <th class="px-4 py-3">Kategori</th>
@@ -15,23 +18,25 @@
                     <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[var(--color-border-subtle)]/60">
+            <tbody class="divide-y divide-[var(--hairline)]">
                 @foreach ($markers as $marker)
-                    <tr>
+                    <tr class="hover:bg-[var(--light)]/60">
                         <td class="px-4 py-3">
-                            <p class="font-semibold text-white">{{ $marker->title }}</p>
-                            <p class="text-xs text-[var(--color-ink-muted)]">{{ $marker->metadata_json['region'] ?? '-' }}</p>
+                            <p class="font-semibold text-[var(--ink)]">{{ $marker->title }}</p>
+                            <p class="font-mono text-xs text-[var(--quiet)]">{{ $marker->metadata_json['region'] ?? '-' }}</p>
                         </td>
-                        <td class="px-4 py-3 text-xs">{{ $marker->category->label() }}</td>
-                        <td class="px-4 py-3 font-mono text-xs">{{ $marker->lat_coord }}, {{ $marker->lng_coord }}</td>
-                        <td class="px-4 py-3 text-xs">{{ $marker->is_active ? 'Aktif' : 'Nonaktif' }}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-[var(--ink)]">{{ $marker->category->label() }}</td>
+                        <td class="px-4 py-3 font-mono text-xs tabular-nums text-[var(--body)]">{{ $marker->lat_coord }}, {{ $marker->lng_coord }}</td>
+                        <td class="px-4 py-3">
+                            <span class="koval-tag {{ $marker->is_active ? 'koval-tag--solid' : 'koval-tag--dashed' }}">{{ $marker->is_active ? 'AKTIF' : 'NONAKTIF' }}</span>
+                        </td>
                         <td class="px-4 py-3 text-right">
-                            <div class="inline-flex gap-2 text-xs">
-                                <a href="{{ route('admin.map-markers.edit', $marker) }}" class="text-amber-300 hover:underline">Edit</a>
+                            <div class="inline-flex gap-3 font-mono text-xs">
+                                <a href="{{ route('admin.map-markers.edit', $marker) }}" class="koval-link text-[var(--ink)]">Edit</a>
                                 <form method="POST" action="{{ route('admin.map-markers.destroy', $marker) }}" onsubmit="return confirm('Hapus pin ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-rose-400 hover:underline">Hapus</button>
+                                    <button type="submit" class="koval-link text-[var(--quiet)] hover:text-[var(--ink)]">Hapus</button>
                                 </form>
                             </div>
                         </td>
