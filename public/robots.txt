@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profil/edit
+Disallow: /login
+Disallow: /register
+Disallow: /cari
+Disallow: /interaksi/
+Disallow: /auth/
+
+Sitemap: https://pusatgta6.id/sitemap.xml

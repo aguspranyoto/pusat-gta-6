@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-hud: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --color-canvas: #090a14;
+    --color-surface: #121424;
+    --color-surface-elevated: #1a1d33;
+    --color-border-subtle: #262a47;
+    --color-border-strong: #5b3ce8;
+
+    --color-ink: #f1f5f9;
+    --color-ink-secondary: #cbd5e1;
+    --color-ink-muted: #94a3b8;
+
+    --color-vice: #f43f5e;
+    --color-vice-light: #fb7185;
+    --color-brand: #7c3aed;
+    --color-brand-light: #a78bfa;
+    --color-cyan: #22d3ee;
+    --color-amber: #fbbf24;
+    --color-emerald: #10b981;
+    --color-danger: #ef4444;
+}
+
+@layer base {
+    html {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        color-scheme: dark;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    a, button, [role="button"], select, summary {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-cyan);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/* Utilitas Prose Dark Mode untuk Artikel Editorial, Panduan Mod, & Balasan Forum */
+.prose-leonida {
+    color: var(--color-ink-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 72ch;
+}
+
+.prose-leonida h2 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    scroll-margin-top: 5.5rem;
+}
+
+.prose-leonida h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 5.5rem;
+}
+
+.prose-leonida p {
+    margin-bottom: 1.15rem;
+}
+
+.prose-leonida ul,
+.prose-leonida ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.4rem;
+}
+
+.prose-leonida ul {
+    list-style-type: disc;
+}
+
+.prose-leonida ol {
+    list-style-type: decimal;
+}
+
+.prose-leonida li {
+    margin-bottom: 0.45rem;
+}
+
+.prose-leonida strong {
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.prose-leonida a {
+    color: var(--color-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.prose-leonida a:hover {
+    color: var(--color-vice-light);
+}
+
+.prose-leonida blockquote {
+    border-left: 3px solid var(--color-vice);
+    background-color: rgba(244, 63, 94, 0.07);
+    padding: 0.85rem 1.15rem;
+    margin: 1.25rem 0;
+    border-radius: 0 0.5rem 0.5rem 0;
+    color: var(--color-ink);
+}
+
+.prose-leonida code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-subtle);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.375rem;
+    color: var(--color-cyan);
+}
+
+.prose-leonida pre {
+    background-color: #070811;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    margin: 1.25rem 0;
+}
+
+.prose-leonida pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--color-ink);
+}
+
+.prose-leonida table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9375rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border-subtle);
+}
+
+.prose-leonida thead {
+    background-color: var(--color-surface-elevated);
+}
+
+.prose-leonida th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    color: var(--color-ink);
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.prose-leonida td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(38, 42, 71, 0.6);
+}
+
+.prose-leonida img {
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border-subtle);
+    margin: 1.5rem 0;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Custom Dark Leaflet overrides */
+.leaflet-container {
+    background: #071120 !important;
+    font-family: var(--font-sans) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: #121424 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #262a47;
+}
+
+.leaflet-popup-close-button {
+    color: #94a3b8 !important;
+}
+
+.leaflet-control-zoom a {
+    background-color: #121424 !important;
+    color: #f1f5f9 !important;
+    border-color: #262a47 !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background-color: #1a1d33 !important;
+    color: #22d3ee !important;
+}
