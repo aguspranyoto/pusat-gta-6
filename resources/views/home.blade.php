@@ -227,11 +227,11 @@
                     <div class="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
                         <span class="koval-label">Peta Interaktif</span>
                         <span class="font-mono text-[11px] text-[var(--ink)] tabular-nums">
-                            {{ number_format($stats['map_markers'] ?? 0) }} PIN &bull; 7 WILAYAH
+                            {{ number_format($stats['map_markers'] ?? 0) }} PIN &bull; 8 WILAYAH
                         </span>
                     </div>
 
-                    <a href="{{ route('map.index') }}" class="group relative mt-4 block aspect-[4/3] overflow-hidden border border-[var(--ink)] bg-[var(--light)]">
+                    <a href="{{ route('map.index') }}" class="group relative mt-4 block aspect-[4/3] overflow-hidden border border-[var(--ink)] bg-[#43f6d5]">
                         <img
                             src="{{ asset('images/leonida-map.webp') }}"
                             alt="Pratinjau Peta Interaktif Negara Bagian Leonida dengan pin lokasi dan batas wilayah"
@@ -241,7 +241,7 @@
                             class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                         >
                         <span class="koval-tag koval-tag--solid absolute left-2.5 top-2.5">
-                            LEONIDA // X:2000 Y:1400
+                            LEONIDA // HD TILE ATLAS
                         </span>
                         <div class="absolute inset-x-2.5 bottom-2.5 flex flex-wrap gap-1 font-mono text-[10px]">
                             <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">LP Vice City</span>

@@ -21,7 +21,7 @@ class InteractiveMapTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_map_page_renders_seo_schema_canonical_single_h1_and_safe_lscache(): void
+    public function test_map_page_renders_seo_schema_canonical_single_h1_viewport_lock_and_safe_lscache(): void
     {
         $response = $this->get('/peta?marker=1&at=780,1450,1&layer=tactical&categories=senjata');
 
@@ -32,8 +32,10 @@ class InteractiveMapTest extends TestCase
             ->assertSee('"@type":"BreadcrumbList"', false)
             ->assertSee('"@type":"WebApplication"', false)
             ->assertSee('Peta Interaktif Negara Bagian Leonida')
-            ->assertSee('unofficial fan site', false)
-            ->assertSee('AD-SLOT // GOOGLE ADSENSE')
+            ->assertSee('h-dvh flex-col overflow-hidden', false)
+            ->assertSee('Unofficial fan site', false)
+            ->assertDontSee('<footer', false)
+            ->assertDontSee('Indeks Wilayah Leonida')
             ->assertDontSee('<meta name="csrf-token"', false);
 
         $html = $response->getContent();
@@ -77,11 +79,11 @@ class InteractiveMapTest extends TestCase
             ->assertJsonStructure([
                 'meta' => ['total', 'filtered', 'bounds', 'tile_mode', 'layers', 'quick_filters', 'regions'],
                 'categories' => [['value', 'label', 'code', 'group', 'priority', 'completion_verb', 'count']],
-                'markers' => [['id', 'category', 'category_label', 'group', 'code', 'title', 'description', 'lat', 'lng', 'region_slug']],
+                'markers' => [['id', 'category', 'category_label', 'group', 'code', 'icon', 'title', 'description', 'lat', 'lng', 'region_slug']],
             ]);
 
         $allMarkers = $all->json('markers');
-        $this->assertNotEmpty($allMarkers);
+        $this->assertGreaterThanOrEqual(50, count($allMarkers));
         $this->assertSame(count($allMarkers), $all->json('meta.total'));
         $this->assertFalse(collect($allMarkers)->contains('title', 'Pin Nonaktif Rahasia'));
         $this->assertArrayNotHasKey('created_by', $allMarkers[0]);
@@ -105,9 +107,9 @@ class InteractiveMapTest extends TestCase
         }
 
         // Instant search query filter
-        $bySearch = $this->getJson('/peta/markers.json?q=Art+Deco')
+        $bySearch = $this->getJson('/peta/markers.json?q=Hotel+Art+Deco')
             ->assertOk();
-        $this->assertCount(1, $bySearch->json('markers'));
+        $this->assertNotEmpty($bySearch->json('markers'));
         $this->assertStringContainsString('Art Deco', $bySearch->json('markers.0.title'));
     }
 
@@ -211,6 +213,6 @@ class InteractiveMapTest extends TestCase
             ->assertSee('pencarian instan', false)
             ->assertSee('filter multi-kategori', false)
             ->assertSee('checklist progres lokal', false)
-            ->assertSee('7 WILAYAH');
+            ->assertSee('8 WILAYAH');
     }
 }

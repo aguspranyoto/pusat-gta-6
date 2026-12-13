@@ -1,0 +1,12 @@
+{
+    "template": "clean\/{z}\/{x}\/{y}.webp",
+    "tileSize": 256,
+    "minZoom": 0,
+    "maxZoom": 4,
+    "oceanColor": "#43f6d5",
+    "logicalSize": 1400,
+    "mapXRange": [
+        198.6,
+        1201.4
+    ]
+}

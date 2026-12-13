@@ -36,8 +36,13 @@
 
 @layer base {
     *, *::before, *::after {
-        border-radius: 0 !important;
         box-sizing: border-box;
+    }
+
+    *:not(.leonida-map-app):not(.leonida-map-app *),
+    *:not(.leonida-map-app):not(.leonida-map-app *)::before,
+    *:not(.leonida-map-app):not(.leonida-map-app *)::after {
+        border-radius: 0 !important;
     }
 
     html {
@@ -457,9 +462,9 @@
     height: auto;
 }
 
-/* Monochrome Leaflet overrides & Leonida Interactive Map layers */
+/* Leaflet & Leonida Interactive Atlas Map */
 .leaflet-container {
-    background: #f4f4f2 !important;
+    background: #43f6d5 !important;
     font-family: var(--sans) !important;
 }
 
@@ -470,20 +475,112 @@
 
 .leonida-layer--contrast .leaflet-tile-pane,
 .leonida-layer--contrast .leaflet-image-layer {
-    filter: contrast(1.45) brightness(1.03);
+    filter: saturate(1.18) contrast(1.16);
 }
 
 .leonida-layer--tactical .leaflet-container {
-    background: #111110 !important;
+    background: #0d3b38 !important;
 }
 
 .leonida-layer--tactical .leaflet-tile-pane,
 .leonida-layer--tactical .leaflet-image-layer {
-    filter: invert(0.92) contrast(1.22);
+    filter: brightness(0.62) contrast(1.2) saturate(0.84);
 }
 
-.leonida-shadow {
-    box-shadow: 3px 3px 0 #111110;
+/* Scoped rounded pill/circle UI inside the interactive map canvas (matching reference atlas) */
+.leonida-map-app .map-pill {
+    border-radius: 9999px !important;
+}
+
+.leonida-map-app .map-card {
+    border-radius: 14px !important;
+}
+
+.leonida-map-app .map-btn-sm {
+    border-radius: 10px !important;
+}
+
+.leonida-map-app .map-sheet-mobile {
+    border-top-left-radius: 18px !important;
+    border-top-right-radius: 18px !important;
+}
+
+.leonida-pin-wrapper {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.leonida-pin-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #0f172a;
+    box-shadow: 0 2px 6px rgba(10, 15, 28, 0.52);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    cursor: pointer;
+}
+
+.leonida-pin-badge--circle {
+    border-radius: 9999px !important;
+}
+
+.leonida-pin-badge--square {
+    border-radius: 7px !important;
+}
+
+.leonida-pin-badge:hover {
+    transform: scale(1.18);
+    box-shadow: 0 4px 12px rgba(10, 15, 28, 0.65);
+}
+
+.leonida-pin-badge--selected {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #f5b942, 0 6px 14px rgba(10, 15, 28, 0.72);
+}
+
+.leonida-pin-badge--found {
+    opacity: 0.68;
+    filter: saturate(0.28);
+}
+
+.leonida-pin-check {
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px !important;
+    background: #22c55e;
+    border: 1.5px solid #0f172a;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Dark floating hover tooltip matching reference map ("Frogswater", "Buckskin Swamp") */
+.leaflet-tooltip.leonida-pin-tooltip {
+    background: rgba(15, 20, 31, 0.94) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 8px !important;
+    padding: 4px 10px !important;
+    font-family: var(--sans) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+    white-space: nowrap !important;
+}
+
+.leaflet-tooltip-top.leonida-pin-tooltip::before {
+    border-top-color: rgba(15, 20, 31, 0.94) !important;
 }
 
 .leonida-no-scrollbar {
@@ -496,11 +593,6 @@
 }
 
 .leonida-region-label {
-    background: transparent !important;
-    border: 0 !important;
-}
-
-.leonida-pin-wrapper {
     background: transparent !important;
     border: 0 !important;
 }

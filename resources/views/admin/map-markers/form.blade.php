@@ -13,11 +13,11 @@
         enctype="multipart/form-data"
         x-data="{
             lat: {{ (float) old('lat_coord', $marker?->lat_coord ?? 700) }},
-            lng: {{ (float) old('lng_coord', $marker?->lng_coord ?? 1000) }},
+            lng: {{ (float) old('lng_coord', $marker?->lng_coord ?? 700) }},
             init() {
                 const waitL = () => {
                     if (!window.L) { setTimeout(waitL, 50); return; }
-                    const bounds = [[0, 0], [1400, 2000]];
+                    const bounds = [[0, 0], [1400, 1400]];
                     const map = window.L.map(this.$refs.pickerMap, { crs: window.L.CRS.Simple, minZoom: -2, maxZoom: 1, attributionControl: false });
                     window.L.imageOverlay(@js(asset('images/leonida-map.webp')), bounds).addTo(map);
                     map.fitBounds(bounds);
@@ -30,7 +30,7 @@
                     const pin = window.L.marker([this.lat, this.lng], { icon: pinIcon }).addTo(map);
                     map.on('click', (e) => {
                         this.lat = Math.max(0, Math.min(1400, Number(e.latlng.lat.toFixed(2))));
-                        this.lng = Math.max(0, Math.min(2000, Number(e.latlng.lng.toFixed(2))));
+                        this.lng = Math.max(0, Math.min(1400, Number(e.latlng.lng.toFixed(2))));
                         pin.setLatLng([this.lat, this.lng]);
                     });
                 };

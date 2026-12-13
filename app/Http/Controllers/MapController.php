@@ -14,6 +14,12 @@ class MapController extends Controller
 {
     private const ALLOWED_ARTICLE_SECTIONS = ['berita', 'lore', 'guides', 'cheats'];
 
+    private const ALLOWED_ICONS = [
+        'landmark', 'airport', 'safehouse', 'shop', 'mission', 'race',
+        'weapon', 'car', 'boat', 'stunt', 'card', 'chest', 'camera',
+        'easter_egg', 'restricted',
+    ];
+
     public function index(): View
     {
         $cachedMarkers = $this->getCachedMarkers();
@@ -26,12 +32,14 @@ class MapController extends Controller
             'markersUrl' => route('map.markers'),
             'pageUrl' => route('map.index'),
             'mapImageUrl' => asset((string) config('map.fallback_image', 'images/leonida-map.webp')),
-            'bounds' => config('map.bounds', [[0, 0], [1400, 2000]]),
-            'maxBounds' => config('map.max_bounds', [[-220, -240], [1620, 2240]]),
-            'defaultCenter' => config('map.default_center', [700, 1000]),
-            'defaultZoom' => (float) config('map.default_zoom', 0),
-            'minZoom' => (float) config('map.min_zoom', -1.5),
-            'maxZoom' => (float) config('map.max_zoom', 2.5),
+            'oceanColor' => (string) config('map.ocean_color', '#43f6d5'),
+            'logicalSize' => (int) config('map.logical_size', 1400),
+            'bounds' => config('map.bounds', [[0, 0], [1400, 1400]]),
+            'maxBounds' => config('map.max_bounds', [[-120, -160], [1520, 1560]]),
+            'defaultCenter' => config('map.default_center', [720, 740]),
+            'defaultZoom' => (float) config('map.default_zoom', 2.5),
+            'minZoom' => (float) config('map.min_zoom', 1),
+            'maxZoom' => (float) config('map.max_zoom', 5),
             'zoomSnap' => (float) config('map.zoom_snap', 0.25),
             'tiles' => $tileConfig,
             'layers' => config('map.layers', []),
@@ -128,6 +136,7 @@ class MapController extends Controller
                         'group_label' => $marker->category->groupLabel(),
                         'color' => $marker->category->color(),
                         'code' => $marker->category->code(),
+                        'icon' => $this->resolveIconType($marker->category, $meta),
                         'priority' => $marker->category->priority(),
                         'completion_verb' => $marker->category->completionVerb(),
                         'title' => $marker->title,
@@ -422,5 +431,26 @@ class MapController extends Controller
         }
 
         return null;
+    }
+
+    /**
+     * @param  array<string, mixed>  $meta
+     */
+    private function resolveIconType(MapMarkerCategory $category, array $meta): string
+    {
+        $raw = isset($meta['icon']) && is_string($meta['icon']) ? trim(strtolower($meta['icon'])) : '';
+        if ($raw !== '' && in_array($raw, self::ALLOWED_ICONS, true)) {
+            return $raw;
+        }
+
+        return match ($category) {
+            MapMarkerCategory::MisiRahasia => 'mission',
+            MapMarkerCategory::Toko => 'shop',
+            MapMarkerCategory::Senjata => 'weapon',
+            MapMarkerCategory::KendaraanLangka => 'car',
+            MapMarkerCategory::EasterEgg => 'easter_egg',
+            MapMarkerCategory::Collectible => 'card',
+            MapMarkerCategory::LokasiPenting => 'landmark',
+        };
     }
 }

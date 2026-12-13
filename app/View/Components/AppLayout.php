@@ -19,6 +19,8 @@ class AppLayout extends Component
         public string $robots = 'index, follow',
         public ?array $jsonLd = null,
         public bool $fullBleed = false,
+        public bool $viewportLock = false,
+        public bool $hideFooter = false,
     ) {}
 
     public function render(): View

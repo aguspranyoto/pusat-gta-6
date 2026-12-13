@@ -4,14 +4,12 @@ namespace Database\Seeders;
 
 use App\Enums\ArticleCategory;
 use App\Enums\FanArtStyle;
-use App\Enums\MapMarkerCategory;
 use App\Enums\ModCategory;
 use App\Enums\ModerationStatus;
 use App\Enums\UserRole;
 use App\Models\Article;
 use App\Models\FanArt;
 use App\Models\ForumCategory;
-use App\Models\MapMarker;
 use App\Models\Mod;
 use App\Models\SponsoredSlot;
 use App\Models\Thread;
@@ -626,138 +624,7 @@ class SampleContentSeeder extends Seeder
 
     private function seedMapMarkers(User $admin): void
     {
-        if (MapMarker::query()->exists()) {
-            return;
-        }
-
-        // Koordinat [lat_coord (Y: 0 bawah -> 1400 atas), lng_coord (X: 0 kiri -> 2000 kanan)]
-        $markers = [
-            [
-                'category' => MapMarkerCategory::LokasiPenting,
-                'title' => 'Pusat Kota Vice City (Downtown)',
-                'description' => 'Kawasan bisnis pencakar langit dengan akses cepat ke dermaga, helipad, dan jaringan tol lintas Leonida.',
-                'lat_coord' => 780.0,
-                'lng_coord' => 1450.0,
-                'metadata_json' => [
-                    'region' => 'Vice City',
-                    'related_article_slug' => 'ensiklopedia-wilayah-negara-bagian-leonida',
-                    'related_article_section' => 'lore',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::Senjata,
-                'title' => 'Peti Perlengkapan Menara Pantai Utara',
-                'description' => 'Terletak di belakang menara penjaga pantai utara Vice Beach, ideal diambil di awal permainan.',
-                'lat_coord' => 910.0,
-                'lng_coord' => 1730.0,
-                'metadata_json' => [
-                    'region' => 'Vice Beach',
-                    'reward' => 'Senjata Taktis + Amunisi',
-                    'unlock_requirement' => 'Terbuka sejak eksplorasi bebas',
-                    'related_article_slug' => 'lokasi-senjata-rahasia-vice-beach',
-                    'related_article_section' => 'guides',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::KendaraanLangka,
-                'title' => 'Supercar Klasik Parkiran Hotel Art Deco',
-                'description' => 'Varian sport klasik berpalet neon kerap muncul di lantai atas parkiran saat sore hari.',
-                'lat_coord' => 690.0,
-                'lng_coord' => 1740.0,
-                'metadata_json' => [
-                    'region' => 'Vice Beach',
-                    'reward' => 'Kendaraan Sport Langka',
-                    'unlock_requirement' => 'Jam 17.00 – 21.00 waktu in-game',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::EasterEgg,
-                'title' => 'Pos Kayu & Siaran Radio Misterius Grassrivers',
-                'description' => 'Pos pengamatan tua di tengah rawa yang memancarkan siaran aneh menjelang tengah malam.',
-                'lat_coord' => 610.0,
-                'lng_coord' => 950.0,
-                'metadata_json' => [
-                    'region' => 'Grassrivers',
-                    'related_article_slug' => 'rahasia-easter-egg-rawa-grassrivers',
-                    'related_article_section' => 'cheats',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::MisiRahasia,
-                'title' => 'Kontrak Penyelundup Dermaga Port Gellhorn',
-                'description' => 'Temui kontak lokal di belakang gudang kontainer barat untuk membuka misi sampingan berhadiah besar.',
-                'lat_coord' => 760.0,
-                'lng_coord' => 480.0,
-                'metadata_json' => [
-                    'region' => 'Port Gellhorn',
-                    'reward' => '$15.000 + Reputasi Jalanan',
-                    'unlock_requirement' => 'Selesaikan Misi Pembuka Bab 1',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::Toko,
-                'title' => 'Pegadaian & Pasar Perlengkapan Gellhorn',
-                'description' => 'Lokasi jual-beli barang jarahan, peralatan pembobol, serta kebutuhan penyamaran.',
-                'lat_coord' => 840.0,
-                'lng_coord' => 560.0,
-                'metadata_json' => [
-                    'region' => 'Port Gellhorn',
-                    'reward' => 'Diskon Peralatan 15%',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::Collectible,
-                'title' => 'Kapsul Arsip Jembatan Leonida Keys',
-                'description' => 'Tersembunyi di pilar beton di bawah jembatan lintas pulau utama Leonida Keys.',
-                'lat_coord' => 230.0,
-                'lng_coord' => 1220.0,
-                'metadata_json' => [
-                    'region' => 'Leonida Keys',
-                    'reward' => 'Collectible 1/50 + $2.500',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::LokasiPenting,
-                'title' => 'Pelabuhan Wisata & Marina Leonida Keys',
-                'description' => 'Titik sewa speedboat dan penyelaman terumbu karang untuk eksplorasi bangkai kapal.',
-                'lat_coord' => 155.0,
-                'lng_coord' => 900.0,
-                'metadata_json' => [
-                    'region' => 'Leonida Keys',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::KendaraanLangka,
-                'title' => 'Airboat Modifikasi Tepi Lake Leonida',
-                'description' => 'Perahu rawa bertenaga turbo tertambat di dermaga selatan Danau Leonida.',
-                'lat_coord' => 1010.0,
-                'lng_coord' => 980.0,
-                'metadata_json' => [
-                    'region' => 'Lake Leonida',
-                    'reward' => 'Turbo Airboat',
-                ],
-            ],
-            [
-                'category' => MapMarkerCategory::MisiRahasia,
-                'title' => 'Arena Balap Liar Malam Kelly County',
-                'description' => 'Kompetisi drag race bawah tanah di jalan lurus perkebunan utara Kelly County.',
-                'lat_coord' => 1160.0,
-                'lng_coord' => 680.0,
-                'metadata_json' => [
-                    'region' => 'Kelly County',
-                    'reward' => '$20.000 + Suku Cadang Kustom',
-                    'unlock_requirement' => 'Gunakan kendaraan kelas Muscle/Sport',
-                ],
-            ],
-        ];
-
-        foreach ($markers as $marker) {
-            MapMarker::query()->create([
-                ...$marker,
-                'created_by' => $admin->id,
-                'is_active' => true,
-            ]);
-        }
+        $this->call(LeonidaMapSeeder::class);
     }
 
     private function seedSponsoredSlots(): void

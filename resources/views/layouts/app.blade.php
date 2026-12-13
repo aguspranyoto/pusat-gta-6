@@ -26,8 +26,10 @@
 
     <x-json-ld :schema="$jsonLd ?? null" />
 </head>
-<body class="min-h-screen bg-[var(--ground)] text-[var(--ink)] antialiased">
-    <div class="koval-raster" aria-hidden="true"></div>
+<body class="{{ ($viewportLock ?? false) ? 'flex h-dvh flex-col overflow-hidden bg-[#43f6d5] text-[var(--ink)] antialiased' : 'min-h-screen bg-[var(--ground)] text-[var(--ink)] antialiased' }}">
+    @unless ($viewportLock ?? false)
+        <div class="koval-raster" aria-hidden="true"></div>
+    @endunless
 
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-[var(--ink)] focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--ground)]">
         Lewati ke konten utama
@@ -35,11 +37,13 @@
 
     <x-navbar />
 
-    <main id="main-content" class="{{ ($fullBleed ?? false) ? '' : 'site-container py-10 md:py-14' }}">
+    <main id="main-content" class="{{ ($viewportLock ?? false) ? 'min-h-0 flex-1 overflow-hidden' : (($fullBleed ?? false) ? '' : 'site-container py-10 md:py-14') }}">
         {{ $slot }}
     </main>
 
-    <x-footer />
+    @unless ($hideFooter ?? false)
+        <x-footer />
+    @endunless
     <x-flash-toast />
     @stack('scripts')
 </body>

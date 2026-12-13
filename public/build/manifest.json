@@ -12,7 +12,7 @@
     "src": "node_modules/leaflet/dist/images/marker-icon.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DuN-yM5n.css",
+    "file": "assets/app-B8cE_eCc.css",
     "name": "app",
     "names": [
       "app.css"
@@ -27,7 +27,7 @@
     "isEntry": true
   },
   "resources/js/leonida-map.js": {
-    "file": "assets/leonida-map-CA3_pyzG.js",
+    "file": "assets/leonida-map-BF5UZIDk.js",
     "name": "leonida-map",
     "src": "resources/js/leonida-map.js",
     "isEntry": true,
