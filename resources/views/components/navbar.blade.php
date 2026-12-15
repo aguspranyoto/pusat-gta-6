@@ -102,7 +102,8 @@
             @else
                 <a
                     href="{{ route('login') }}"
-                    class="cut-button !min-h-9 !px-3 !py-1.5 !text-xs"
+                    class="cut-button !py-1 !text-xs"
+                    style="min-height: 0; padding-inline: 0.625rem;"
                 >
                     <span>Masuk</span>
                     <span aria-hidden="true">&#8599;</span>
