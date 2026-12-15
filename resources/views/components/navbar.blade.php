@@ -102,17 +102,18 @@
             @else
                 <a
                     href="{{ route('login') }}"
-                    class="koval-mono text-xs text-[var(--quiet)] transition-colors hover:text-[var(--ink)]"
+                    class="cut-button !min-h-9 !px-3 !py-1.5 !text-xs"
                 >
-                    masuk
+                    <span>Masuk</span>
+                    <span aria-hidden="true">&#8599;</span>
                 </a>
-                <a
+                <!-- <a
                     href="{{ route('auth.google.redirect') }}"
                     title="Masuk dengan Google"
                     class="koval-mono flex h-9 items-center justify-center border border-[var(--ink)] bg-[var(--ground)] px-2.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--ground)]"
                 >
                     VI
-                </a>
+                </a> -->
             @endauth
 
             {{-- Mobile Menu Toggle --}}
