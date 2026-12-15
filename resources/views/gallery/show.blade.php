@@ -17,13 +17,13 @@
     @endif
 
     <div class="grid gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-8">
+        <div class="min-w-0 lg:col-span-8">
             <figure class="koval-sheet bg-[var(--light)] p-2">
                 <img src="{{ $fanArt->imageUrl() }}" alt="{{ $fanArt->title }}" class="mx-auto max-h-[75vh] w-full object-contain">
             </figure>
         </div>
 
-        <aside class="space-y-6 lg:col-span-4">
+        <aside class="min-w-0 space-y-6 lg:col-span-4">
             <div class="koval-sheet--dashed p-6">
                 <span class="koval-tag koval-tag--solid">
                     {{ strtoupper($fanArt->style_category->label()) }}

@@ -26,7 +26,7 @@
     </div>
 
     <div class="mt-8 grid gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-8">
+        <div class="min-w-0 lg:col-span-8">
             @if ($articles->isEmpty())
                 <x-empty-state
                     title="Belum ada artikel di kategori ini"
@@ -37,7 +37,7 @@
             @else
                 <div class="grid gap-6 sm:grid-cols-2">
                     @foreach ($articles as $article)
-                        <article class="koval-sheet group flex flex-col">
+                        <article class="koval-sheet group flex min-w-0 flex-col">
                             <a href="{{ $article->publicUrl() }}" class="relative block aspect-video overflow-hidden border-b border-[var(--hairline)] bg-[var(--light)]">
                                 <img
                                     src="{{ $article->thumbnailUrl() ?: asset('images/og-default.jpg') }}"
@@ -76,7 +76,7 @@
             @endif
         </div>
 
-        <aside class="space-y-6 lg:col-span-4">
+        <aside class="min-w-0 space-y-6 lg:col-span-4">
             <x-affiliate-card :slot-item="$sidebarSlot" />
             <x-ad-slot format="sidebar" label="Iklan Sidebar Artikel" />
             <div class="koval-sheet--dashed p-5">

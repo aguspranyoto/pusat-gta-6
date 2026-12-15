@@ -77,7 +77,7 @@
             </div>
 
             {{-- Sanitized Markdown Body --}}
-            <div class="prose-leonida mt-6">
+            <div class="prose-leonida mt-6 max-w-full overflow-x-auto break-words">
                 {!! $threadHtml !!}
             </div>
         </article>
@@ -114,7 +114,7 @@
                             </div>
                         </div>
 
-                        <div class="prose-leonida mt-3">
+                        <div class="prose-leonida mt-3 max-w-full overflow-x-auto break-words">
                             {!! $sanitizer->toHtml($reply->body) !!}
                         </div>
 

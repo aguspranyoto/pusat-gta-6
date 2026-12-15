@@ -55,7 +55,7 @@
     </div>
 
     <div class="mt-8 grid gap-8 lg:grid-cols-12">
-        <section class="lg:col-span-7">
+        <section class="min-w-0 lg:col-span-7">
             <p class="koval-label">Aktivitas Forum</p>
             <h2 class="mt-1 text-xl font-bold text-[var(--ink)]">Diskusi Forum Terbaru</h2>
             <div class="koval-sheet mt-4 divide-y divide-[var(--hairline)]">
@@ -74,7 +74,7 @@
             </div>
         </section>
 
-        <section class="space-y-6 lg:col-span-5">
+        <section class="min-w-0 space-y-6 lg:col-span-5">
             <div>
                 <p class="koval-label">Galeri Visual</p>
                 <h2 class="mt-1 text-xl font-bold text-[var(--ink)]">Karya Galeri Disetujui</h2>

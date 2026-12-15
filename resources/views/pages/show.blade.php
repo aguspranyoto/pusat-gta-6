@@ -20,7 +20,7 @@
                 Diperbarui Desember 2026 &bull; PusatGTA6.id
             </p>
 
-            <div class="prose-leonida mt-8">
+            <div class="prose-leonida mt-8 max-w-full overflow-x-auto break-words">
                 @if ($pageKey === 'tentang')
                     <p><strong>PusatGTA6.id</strong> adalah portal komunitas, ensiklopedia lore, panduan misi, kode cheat, forum diskusi, direktori kurasi mod, galeri fan art, dan peta interaktif berbahasa Indonesia untuk para penggemar <em>Grand Theft Auto VI</em>.</p>
                     <h2>Mengapa PusatGTA6.id Dibangun?</h2>

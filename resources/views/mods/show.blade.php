@@ -19,7 +19,7 @@
 
         <div class="grid gap-8 lg:grid-cols-12">
             {{-- MAIN CONTENT --}}
-            <div class="lg:col-span-8">
+            <div class="min-w-0 lg:col-span-8">
                 <p class="koval-label">/mods/{{ $mod->slug }}</p>
                 <h1 class="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">{{ $mod->title }}</h1>
                 <p class="mt-3 text-base text-[var(--body)]">{{ $mod->summary }}</p>
@@ -73,7 +73,7 @@
                 <section class="koval-sheet mt-8 p-6">
                     <p class="koval-label">Dokumentasi Pemasangan</p>
                     <h2 class="mt-1 text-xl font-bold text-[var(--ink)]">Panduan Instalasi</h2>
-                    <div class="prose-leonida mt-4">
+                    <div class="prose-leonida mt-4 max-w-full overflow-x-auto break-words">
                         {!! $installGuideHtml !!}
                     </div>
                 </section>
@@ -84,7 +84,7 @@
             </div>
 
             {{-- SPEC SHEET & SAFE EXTERNAL DOWNLOAD SIDEBAR --}}
-            <aside class="space-y-6 lg:col-span-4">
+            <aside class="min-w-0 space-y-6 lg:col-span-4">
                 <div class="koval-sheet--dashed p-6">
                     <div class="flex items-center justify-between gap-2 border-b border-[var(--hairline)] pb-3">
                         <span class="koval-tag koval-tag--solid">
@@ -94,25 +94,25 @@
                     </div>
 
                     <dl class="mt-4 divide-y divide-[var(--hairline)] text-sm">
-                        <div class="flex justify-between py-2.5">
-                            <dt class="font-mono text-xs text-[var(--quiet)]">Kreator Asli</dt>
-                            <dd class="font-semibold text-[var(--ink)]">{{ $mod->creator_name }}</dd>
+                        <div class="flex justify-between gap-4 py-2.5">
+                            <dt class="shrink-0 font-mono text-xs text-[var(--quiet)]">Kreator Asli</dt>
+                            <dd class="min-w-0 break-words text-right font-semibold text-[var(--ink)]">{{ $mod->creator_name }}</dd>
                         </div>
-                        <div class="flex justify-between py-2.5">
-                            <dt class="font-mono text-xs text-[var(--quiet)]">Kategori</dt>
-                            <dd class="font-semibold text-[var(--ink)]">{{ $mod->category->label() }}</dd>
+                        <div class="flex justify-between gap-4 py-2.5">
+                            <dt class="shrink-0 font-mono text-xs text-[var(--quiet)]">Kategori</dt>
+                            <dd class="min-w-0 break-words text-right font-semibold text-[var(--ink)]">{{ $mod->category->label() }}</dd>
                         </div>
-                        <div class="flex justify-between py-2.5">
-                            <dt class="font-mono text-xs text-[var(--quiet)]">Versi Gim</dt>
-                            <dd class="font-mono text-xs text-[var(--ink)]">{{ $mod->game_version }}</dd>
+                        <div class="flex justify-between gap-4 py-2.5">
+                            <dt class="shrink-0 font-mono text-xs text-[var(--quiet)]">Versi Gim</dt>
+                            <dd class="min-w-0 break-words text-right font-mono text-xs text-[var(--ink)]">{{ $mod->game_version }}</dd>
                         </div>
-                        <div class="flex justify-between py-2.5">
-                            <dt class="font-mono text-xs text-[var(--quiet)]">Diajukan Oleh</dt>
-                            <dd><a href="{{ route('profile.show', $mod->submitter->username) }}" class="koval-link font-medium text-[var(--ink)]">{{ $mod->submitter->name }}</a></dd>
+                        <div class="flex justify-between gap-4 py-2.5">
+                            <dt class="shrink-0 font-mono text-xs text-[var(--quiet)]">Diajukan Oleh</dt>
+                            <dd class="min-w-0 break-words text-right"><a href="{{ route('profile.show', $mod->submitter->username) }}" class="koval-link font-medium text-[var(--ink)]">{{ $mod->submitter->name }}</a></dd>
                         </div>
-                        <div class="flex justify-between py-2.5">
-                            <dt class="font-mono text-xs text-[var(--quiet)]">Tanggal Kurasi</dt>
-                            <dd class="font-mono text-xs text-[var(--ink)]">{{ ($mod->approved_at ?? $mod->created_at)?->translatedFormat('d M Y') }}</dd>
+                        <div class="flex justify-between gap-4 py-2.5">
+                            <dt class="shrink-0 font-mono text-xs text-[var(--quiet)]">Tanggal Kurasi</dt>
+                            <dd class="min-w-0 break-words text-right font-mono text-xs text-[var(--ink)]">{{ ($mod->approved_at ?? $mod->created_at)?->translatedFormat('d M Y') }}</dd>
                         </div>
                     </dl>
 

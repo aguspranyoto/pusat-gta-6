@@ -13,7 +13,7 @@
 
     <div class="grid gap-10 lg:grid-cols-12">
         {{-- MAIN EDITORIAL COLUMN --}}
-        <article class="lg:col-span-8">
+        <article class="min-w-0 lg:col-span-8">
             <header class="border-b border-[var(--border)] pb-6">
                 <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--quiet)]">
                     <a href="{{ route('articles.index', $section) }}" class="koval-tag koval-tag--solid">
@@ -91,8 +91,8 @@
                     <dl class="mt-3 divide-y divide-[var(--hairline)] text-sm">
                         @foreach ($infobox as $label => $value)
                             <div class="flex justify-between gap-4 py-2">
-                                <dt class="font-mono text-xs text-[var(--quiet)]">{{ ucwords(str_replace('_', ' ', (string) $label)) }}</dt>
-                                <dd class="text-right font-semibold text-[var(--ink)]">{{ $value }}</dd>
+                                <dt class="shrink-0 font-mono text-xs text-[var(--quiet)]">{{ ucwords(str_replace('_', ' ', (string) $label)) }}</dt>
+                                <dd class="min-w-0 break-words text-right font-semibold text-[var(--ink)]">{{ $value }}</dd>
                             </div>
                         @endforeach
                     </dl>
@@ -100,7 +100,7 @@
             @endif
 
             {{-- Sanitized Editorial Body --}}
-            <div class="prose-leonida mt-8">
+            <div class="prose-leonida mt-8 max-w-full overflow-x-auto break-words">
                 {!! $contentHtml !!}
             </div>
 
@@ -141,7 +141,7 @@
         </article>
 
         {{-- DOSSIER SIDEBAR (INFOBOX + TOC + AFFILIATE + RELATED) --}}
-        <aside class="space-y-6 lg:col-span-4">
+        <aside class="min-w-0 space-y-6 lg:col-span-4">
             @if (! empty($infobox))
                 <section aria-label="Dossier Infobox" class="koval-sheet--dashed hidden p-5 lg:block">
                     <div class="flex items-center justify-between border-b border-[var(--hairline)] pb-3">

@@ -329,7 +329,8 @@
     color: var(--body);
     font-size: 1rem;
     line-height: 1.75;
-    max-width: 72ch;
+    max-width: min(72ch, 100%);
+    overflow-wrap: break-word;
 }
 
 .prose-leonida h2 {
