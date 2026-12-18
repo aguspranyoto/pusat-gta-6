@@ -1,6 +1,127 @@
 <x-app-layout :json-ld="$jsonLd">
+    {{-- 03 / FORUM AKTIF + PETA LEONIDA --}}
+    <section>
+        <div class="grid gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-8">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <p class="koval-label">03 / Forum Komunitas</p>
+                        <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">Diskusi Forum Aktif</h2>
+                        <p class="mt-1 text-sm text-[var(--quiet)]">Tanya jawab misi, teori cerita, rekrutmen kru, dan optimasi PC.</p>
+                    </div>
+                    <a href="{{ route('forum.threads.create') }}" class="cut-button">
+                        <span>Buat thread</span>
+                        <span aria-hidden="true">&#8599;</span>
+                    </a>
+                </div>
+
+                <div class="koval-sheet mt-6 divide-y divide-[var(--hairline)]">
+                    @forelse ($activeThreads as $thread)
+                        <div class="group flex items-start justify-between gap-4 p-4 transition-colors hover:bg-[var(--light)]">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                                    <span class="text-[var(--quiet)]">TRD-{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                    @if ($thread->is_pinned)
+                                        <span class="koval-tag koval-tag--solid">PINNED</span>
+                                    @endif
+                                    @if ($thread->is_sponsored)
+                                        <span class="koval-tag koval-tag--dashed">SPONSOR</span>
+                                    @endif
+                                    @if ($thread->best_answer_reply_id)
+                                        <span class="koval-tag koval-tag--solid">TERJAWAB</span>
+                                    @endif
+                                    <a href="{{ route('forum.category', $thread->category) }}" class="koval-link text-[var(--ink)]">
+                                        /{{ $thread->category->slug }}
+                                    </a>
+                                </div>
+                                <h3 class="mt-1.5 text-base font-semibold text-[var(--ink)]">
+                                    <a href="{{ $thread->canonicalUrl() }}" class="koval-link">{{ $thread->title }}</a>
+                                </h3>
+                                <div class="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--quiet)]">
+                                    <a href="{{ route('profile.show', $thread->user->username) }}" class="koval-link text-[var(--ink)]">{{ $thread->user->name }}</a>
+                                    <x-badge-rank :points="$thread->user->reputation_points" />
+                                    <span>&bull; {{ $thread->last_activity_at?->diffForHumans() }}</span>
+                                </div>
+                            </div>
+                            <a href="{{ $thread->canonicalUrl() }}" class="shrink-0 text-right font-mono">
+                                <p class="text-base font-bold text-[var(--ink)] tabular-nums">{{ $thread->replies_count }} <span aria-hidden="true">&#8599;</span></p>
+                                <p class="text-[10px] tracking-wider text-[var(--quiet)] uppercase">balasan</p>
+                            </a>
+                        </div>
+                    @empty
+                        <div class="p-6 text-sm text-[var(--quiet)]">Belum ada diskusi aktif.</div>
+                    @endforelse
+                </div>
+
+                <div class="mt-4 text-right">
+                    <a href="{{ route('forum.index') }}" class="koval-link font-mono text-xs text-[var(--ink)]">
+                        Lihat semua kategori forum &rarr;
+                    </a>
+                </div>
+            </div>
+
+            {{-- PETA LEONIDA — DASHED SHOWCASE CARD --}}
+            <aside class="koval-sheet--dashed flex flex-col justify-between p-5 lg:col-span-4">
+                <div>
+                    <div class="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
+                        <span class="koval-label">Peta Interaktif</span>
+                        <span class="font-mono text-[11px] text-[var(--ink)] tabular-nums">
+                            {{ number_format($stats['map_markers'] ?? 0) }} PIN &bull; 8 WILAYAH
+                        </span>
+                    </div>
+
+                    <a href="{{ route('map.index') }}" class="group relative mt-4 block aspect-[4/3] overflow-hidden border border-[var(--ink)] bg-[#15b3cd]">
+                        <img
+                            src="{{ asset('images/leonida-map.webp') }}"
+                            alt="Pratinjau Peta Interaktif Negara Bagian Leonida dengan pin lokasi dan batas wilayah"
+                            loading="lazy"
+                            width="800"
+                            height="600"
+                            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                        >
+                        <span class="koval-tag koval-tag--solid absolute left-2.5 top-2.5">
+                            LEONIDA // HD TILE ATLAS
+                        </span>
+                        <div class="absolute inset-x-2.5 bottom-2.5 flex flex-wrap gap-1 font-mono text-[10px]">
+                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">LP Vice City</span>
+                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">EE Grassrivers</span>
+                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">CL Keys</span>
+                        </div>
+                    </a>
+
+                    <h2 class="mt-4 text-xl font-bold text-[var(--ink)]">
+                        <a href="{{ route('map.index') }}" class="koval-link">Peta Interaktif Negara Bagian Leonida</a>
+                    </h2>
+                    <p class="mt-2 text-sm leading-relaxed text-[var(--body)]">
+                        Jelajahi 7 kawasan Leonida dengan <strong>pencarian instan</strong>, <strong>filter multi-kategori</strong>, <strong>layer peta &amp; batas wilayah</strong>, <strong>tautan deep-link koordinat</strong>, serta <strong>checklist progres lokal</strong> langsung di browser.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <a href="{{ route('map.index', ['categories' => 'misi_rahasia']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Misi Rahasia &#8599;
+                        </a>
+                        <a href="{{ route('map.index', ['categories' => 'senjata,kendaraan_langka']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Senjata &amp; Kendaraan &#8599;
+                        </a>
+                        <a href="{{ route('map.index', ['categories' => 'collectible,easter_egg']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Collectible &#8599;
+                        </a>
+                        <a href="{{ route('map.index', ['region' => 'vice-city']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
+                            Vice City &#8599;
+                        </a>
+                    </div>
+                </div>
+
+                <a href="{{ route('map.index') }}" class="cut-button mt-6 w-full">
+                    <span>Buka peta Leonida</span>
+                    <span aria-hidden="true">&#8599;</span>
+                </a>
+            </aside>
+        </div>
+    </section>
+
     {{-- 01 / HERO EDITORIAL + QUICK INDEX SIDEBAR (AGUSP ASYMMETRIC GRID) --}}
-    <section class="grid gap-6 lg:grid-cols-12">
+    <section class="mt-14 border-t border-[var(--border)] pt-10 grid gap-6 lg:grid-cols-12">
         @if ($leadArticle)
             <article class="koval-sheet group flex flex-col lg:col-span-8">
                 <div class="flex flex-1 flex-col justify-between gap-5 p-6 sm:p-8">
@@ -157,127 +278,6 @@
                     </div>
                 </article>
             @endforeach
-        </div>
-    </section>
-
-    {{-- 03 / FORUM AKTIF + PETA LEONIDA --}}
-    <section class="mt-14 border-t border-[var(--border)] pt-10">
-        <div class="grid gap-8 lg:grid-cols-12">
-            <div class="lg:col-span-8">
-                <div class="flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                        <p class="koval-label">03 / Forum Komunitas</p>
-                        <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">Diskusi Forum Aktif</h2>
-                        <p class="mt-1 text-sm text-[var(--quiet)]">Tanya jawab misi, teori cerita, rekrutmen kru, dan optimasi PC.</p>
-                    </div>
-                    <a href="{{ route('forum.threads.create') }}" class="cut-button">
-                        <span>Buat thread</span>
-                        <span aria-hidden="true">&#8599;</span>
-                    </a>
-                </div>
-
-                <div class="koval-sheet mt-6 divide-y divide-[var(--hairline)]">
-                    @forelse ($activeThreads as $thread)
-                        <div class="group flex items-start justify-between gap-4 p-4 transition-colors hover:bg-[var(--light)]">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                                    <span class="text-[var(--quiet)]">TRD-{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                    @if ($thread->is_pinned)
-                                        <span class="koval-tag koval-tag--solid">PINNED</span>
-                                    @endif
-                                    @if ($thread->is_sponsored)
-                                        <span class="koval-tag koval-tag--dashed">SPONSOR</span>
-                                    @endif
-                                    @if ($thread->best_answer_reply_id)
-                                        <span class="koval-tag koval-tag--solid">TERJAWAB</span>
-                                    @endif
-                                    <a href="{{ route('forum.category', $thread->category) }}" class="koval-link text-[var(--ink)]">
-                                        /{{ $thread->category->slug }}
-                                    </a>
-                                </div>
-                                <h3 class="mt-1.5 text-base font-semibold text-[var(--ink)]">
-                                    <a href="{{ $thread->canonicalUrl() }}" class="koval-link">{{ $thread->title }}</a>
-                                </h3>
-                                <div class="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--quiet)]">
-                                    <a href="{{ route('profile.show', $thread->user->username) }}" class="koval-link text-[var(--ink)]">{{ $thread->user->name }}</a>
-                                    <x-badge-rank :points="$thread->user->reputation_points" />
-                                    <span>&bull; {{ $thread->last_activity_at?->diffForHumans() }}</span>
-                                </div>
-                            </div>
-                            <a href="{{ $thread->canonicalUrl() }}" class="shrink-0 text-right font-mono">
-                                <p class="text-base font-bold text-[var(--ink)] tabular-nums">{{ $thread->replies_count }} <span aria-hidden="true">&#8599;</span></p>
-                                <p class="text-[10px] tracking-wider text-[var(--quiet)] uppercase">balasan</p>
-                            </a>
-                        </div>
-                    @empty
-                        <div class="p-6 text-sm text-[var(--quiet)]">Belum ada diskusi aktif.</div>
-                    @endforelse
-                </div>
-
-                <div class="mt-4 text-right">
-                    <a href="{{ route('forum.index') }}" class="koval-link font-mono text-xs text-[var(--ink)]">
-                        Lihat semua kategori forum &rarr;
-                    </a>
-                </div>
-            </div>
-
-            {{-- PETA LEONIDA — DASHED SHOWCASE CARD --}}
-            <aside class="koval-sheet--dashed flex flex-col justify-between p-5 lg:col-span-4">
-                <div>
-                    <div class="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
-                        <span class="koval-label">Peta Interaktif</span>
-                        <span class="font-mono text-[11px] text-[var(--ink)] tabular-nums">
-                            {{ number_format($stats['map_markers'] ?? 0) }} PIN &bull; 8 WILAYAH
-                        </span>
-                    </div>
-
-                    <a href="{{ route('map.index') }}" class="group relative mt-4 block aspect-[4/3] overflow-hidden border border-[var(--ink)] bg-[#15b3cd]">
-                        <img
-                            src="{{ asset('images/leonida-map.webp') }}"
-                            alt="Pratinjau Peta Interaktif Negara Bagian Leonida dengan pin lokasi dan batas wilayah"
-                            loading="lazy"
-                            width="800"
-                            height="600"
-                            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                        >
-                        <span class="koval-tag koval-tag--solid absolute left-2.5 top-2.5">
-                            LEONIDA // HD TILE ATLAS
-                        </span>
-                        <div class="absolute inset-x-2.5 bottom-2.5 flex flex-wrap gap-1 font-mono text-[10px]">
-                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">LP Vice City</span>
-                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">EE Grassrivers</span>
-                            <span class="border border-[var(--ink)] bg-[var(--ground)]/95 px-1.5 py-0.5 text-[var(--ink)]">CL Keys</span>
-                        </div>
-                    </a>
-
-                    <h2 class="mt-4 text-xl font-bold text-[var(--ink)]">
-                        <a href="{{ route('map.index') }}" class="koval-link">Peta Interaktif Negara Bagian Leonida</a>
-                    </h2>
-                    <p class="mt-2 text-sm leading-relaxed text-[var(--body)]">
-                        Jelajahi 7 kawasan Leonida dengan <strong>pencarian instan</strong>, <strong>filter multi-kategori</strong>, <strong>layer peta &amp; batas wilayah</strong>, <strong>tautan deep-link koordinat</strong>, serta <strong>checklist progres lokal</strong> langsung di browser.
-                    </p>
-
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <a href="{{ route('map.index', ['categories' => 'misi_rahasia']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
-                            Misi Rahasia &#8599;
-                        </a>
-                        <a href="{{ route('map.index', ['categories' => 'senjata,kendaraan_langka']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
-                            Senjata &amp; Kendaraan &#8599;
-                        </a>
-                        <a href="{{ route('map.index', ['categories' => 'collectible,easter_egg']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
-                            Collectible &#8599;
-                        </a>
-                        <a href="{{ route('map.index', ['region' => 'vice-city']) }}" class="koval-tag hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]">
-                            Vice City &#8599;
-                        </a>
-                    </div>
-                </div>
-
-                <a href="{{ route('map.index') }}" class="cut-button mt-6 w-full">
-                    <span>Buka peta Leonida</span>
-                    <span aria-hidden="true">&#8599;</span>
-                </a>
-            </aside>
         </div>
     </section>
 

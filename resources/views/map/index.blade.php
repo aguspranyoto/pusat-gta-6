@@ -14,7 +14,7 @@
     <section
         x-data="leonidaMapApp(@js($mapConfig))"
         :class="activeLayerCssClass"
-        class="leonida-map-app relative h-full w-full overflow-hidden bg-[#15b3cd]"
+        class="leonida-map-app relative isolate h-full w-full overflow-hidden bg-[#15b3cd]"
     >
         {{-- Single semantic H1 for SEO & screen readers without consuming map viewport height --}}
         <h1 class="sr-only">Peta Interaktif Negara Bagian Leonida — GTA 6 Indonesia</h1>

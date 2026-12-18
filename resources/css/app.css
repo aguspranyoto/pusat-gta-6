@@ -17,6 +17,10 @@
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+[x-cloak] {
+    display: none !important;
+}
+
 :root {
     --draw: 0%;
     --ink: #111110;
